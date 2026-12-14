@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protección de Datos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2330;background:#f4f5f7}
+.page{max-width:760px;margin:0 auto;padding:16px 20px 48px}
+.vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.t,.ts,.soc{display:none}
+#l-es:checked ~ .page .t.es,
+#l-it:checked ~ .page .t.it,
+#l-pt:checked ~ .page .t.pt,
+#l-fr:checked ~ .page .t.fr{display:block}
+#l-es:checked ~ .page .ts.es,
+#l-it:checked ~ .page .ts.it,
+#l-pt:checked ~ .page .ts.pt,
+#l-fr:checked ~ .page .ts.fr{display:inline}
+.s1:checked ~ .page .soc-1{display:grid}
+.s2:checked ~ .page .soc-2{display:grid}
+.s3:checked ~ .page .soc-3{display:grid}
+.s4:checked ~ .page .soc-4{display:grid}
+.s5:checked ~ .page .soc-5{display:grid}
+.c:checked ~ .page .nosel{display:none}
+.langs{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.langs label,.centros label{cursor:pointer;border:1px solid #c9ced6;background:#fff;border-radius:6px;padding:4px 10px;font-size:14px;user-select:none}
+.langs label:hover,.centros label:hover{border-color:#1f3a5f}
+#l-es:checked ~ .page label[for=l-es],
+#l-it:checked ~ .page label[for=l-it],
+#l-pt:checked ~ .page label[for=l-pt],
+#l-fr:checked ~ .page label[for=l-fr]{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+#c1:checked ~ .page label[for=c1],
+#c2:checked ~ .page label[for=c2],
+#c3:checked ~ .page label[for=c3],
+#c4:checked ~ .page label[for=c4],
+#c5:checked ~ .page label[for=c5],
+#c6:checked ~ .page label[for=c6],
+#c7:checked ~ .page label[for=c7],
+#c8:checked ~ .page label[for=c8],
+#c9:checked ~ .page label[for=c9],
+#c10:checked ~ .page label[for=c10],
+#c11:checked ~ .page label[for=c11],
+#c12:checked ~ .page label[for=c12],
+#c13:checked ~ .page label[for=c13],
+#c14:checked ~ .page label[for=c14],
+#c15:checked ~ .page label[for=c15],
+#c16:checked ~ .page label[for=c16],
+#c17:checked ~ .page label[for=c17],
+#c18:checked ~ .page label[for=c18],
+#c19:checked ~ .page label[for=c19],
+#c20:checked ~ .page label[for=c20],
+#c21:checked ~ .page label[for=c21],
+#c22:checked ~ .page label[for=c22],
+#c23:checked ~ .page label[for=c23],
+#c24:checked ~ .page label[for=c24],
+#c25:checked ~ .page label[for=c25],
+#c26:checked ~ .page label[for=c26],
+#c27:checked ~ .page label[for=c27],
+#c28:checked ~ .page label[for=c28],
+#c29:checked ~ .page label[for=c29],
+#c30:checked ~ .page label[for=c30],
+#c31:checked ~ .page label[for=c31],
+#c32:checked ~ .page label[for=c32],
+#c33:checked ~ .page label[for=c33],
+#c34:checked ~ .page label[for=c34],
+#c35:checked ~ .page label[for=c35],
+#c36:checked ~ .page label[for=c36],
+#c37:checked ~ .page label[for=c37],
+#c38:checked ~ .page label[for=c38],
+#c39:checked ~ .page label[for=c39],
+#c40:checked ~ .page label[for=c40],
+#c41:checked ~ .page label[for=c41],
+#c42:checked ~ .page label[for=c42],
+#c43:checked ~ .page label[for=c43],
+#c44:checked ~ .page label[for=c44],
+#c45:checked ~ .page label[for=c45],
+#c46:checked ~ .page label[for=c46],
+#c47:checked ~ .page label[for=c47],
+#c48:checked ~ .page label[for=c48],
+#c49:checked ~ .page label[for=c49],
+#c50:checked ~ .page label[for=c50]{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+
+.vh:focus-visible ~ .page{}
+h1{font-size:1.6rem;line-height:1.25;margin:20px 0 12px}
+h2{font-size:1.05rem;margin:24px 0 8px}
+h3{font-size:1rem;margin:20px 0 4px}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:10px;padding:16px 18px;margin:12px 0}
+.centros{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;max-height:240px;overflow:auto;padding:2px}
+.centros label{text-align:center}
+.resp{border-left:4px solid #1f3a5f}
+.resp dl{grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0 0}
+.resp dt{font-weight:600;color:#4a5361}
+.resp dd{margin:0}
+.nosel{color:#6b7380;font-style:italic;margin:8px 0 0}
+</style>
+</head>
+<body>
+<!-- Los inputs deben ir aquí, como hermanos anteriores de .page, para que funcione sin JavaScript -->
+<input class="vh" type="radio" name="lang" id="l-es" checked>
+<input class="vh" type="radio" name="lang" id="l-it">
+<input class="vh" type="radio" name="lang" id="l-pt">
+<input class="vh" type="radio" name="lang" id="l-fr">
+<input class="vh c s1" type="radio" name="centro" id="c1">
+<input class="vh c s1" type="radio" name="centro" id="c2">
+<input class="vh c s1" type="radio" name="centro" id="c3">
+<input class="vh c s1" type="radio" name="centro" id="c4">
+<input class="vh c s1" type="radio" name="centro" id="c5">
+<input class="vh c s1" type="radio" name="centro" id="c6">
+<input class="vh c s1" type="radio" name="centro" id="c7">
+<input class="vh c s1" type="radio" name="centro" id="c8">
+<input class="vh c s1" type="radio" name="centro" id="c9">
+<input class="vh c s1" type="radio" name="centro" id="c10">
+<input class="vh c s2" type="radio" name="centro" id="c11">
+<input class="vh c s2" type="radio" name="centro" id="c12">
+<input class="vh c s2" type="radio" name="centro" id="c13">
+<input class="vh c s2" type="radio" name="centro" id="c14">
+<input class="vh c s2" type="radio" name="centro" id="c15">
+<input class="vh c s2" type="radio" name="centro" id="c16">
+<input class="vh c s2" type="radio" name="centro" id="c17">
+<input class="vh c s2" type="radio" name="centro" id="c18">
+<input class="vh c s2" type="radio" name="centro" id="c19">
+<input class="vh c s2" type="radio" name="centro" id="c20">
+<input class="vh c s3" type="radio" name="centro" id="c21">
+<input class="vh c s3" type="radio" name="centro" id="c22">
+<input class="vh c s3" type="radio" name="centro" id="c23">
+<input class="vh c s3" type="radio" name="centro" id="c24">
+<input class="vh c s3" type="radio" name="centro" id="c25">
+<input class="vh c s3" type="radio" name="centro" id="c26">
+<input class="vh c s3" type="radio" name="centro" id="c27">
+<input class="vh c s3" type="radio" name="centro" id="c28">
+<input class="vh c s3" type="radio" name="centro" id="c29">
+<input class="vh c s3" type="radio" name="centro" id="c30">
+<input class="vh c s4" type="radio" name="centro" id="c31">
+<input class="vh c s4" type="radio" name="centro" id="c32">
+<input class="vh c s4" type="radio" name="centro" id="c33">
+<input class="vh c s4" type="radio" name="centro" id="c34">
+<input class="vh c s4" type="radio" name="centro" id="c35">
+<input class="vh c s4" type="radio" name="centro" id="c36">
+<input class="vh c s4" type="radio" name="centro" id="c37">
+<input class="vh c s4" type="radio" name="centro" id="c38">
+<input class="vh c s4" type="radio" name="centro" id="c39">
+<input class="vh c s4" type="radio" name="centro" id="c40">
+<input class="vh c s5" type="radio" name="centro" id="c41">
+<input class="vh c s5" type="radio" name="centro" id="c42">
+<input class="vh c s5" type="radio" name="centro" id="c43">
+<input class="vh c s5" type="radio" name="centro" id="c44">
+<input class="vh c s5" type="radio" name="centro" id="c45">
+<input class="vh c s5" type="radio" name="centro" id="c46">
+<input class="vh c s5" type="radio" name="centro" id="c47">
+<input class="vh c s5" type="radio" name="centro" id="c48">
+<input class="vh c s5" type="radio" name="centro" id="c49">
+<input class="vh c s5" type="radio" name="centro" id="c50">
+
+<div class="page">
+  <nav class="langs" aria-label="Idioma / Lingua / Idioma / Langue"><label for="l-es" lang="es">Español</label><label for="l-it" lang="it">Italiano</label><label for="l-pt" lang="pt">Português</label><label for="l-fr" lang="fr">Français</label></nav>
+
+  <h1><span class="ts es" lang="es">Información sobre Protección de Datos</span><span class="ts it" lang="it">Informativa sulla protezione dei dati</span><span class="ts pt" lang="pt">Informação sobre Proteção de Dados</span><span class="ts fr" lang="fr">Informations sur la protection des données</span></h1>
+
+  <section class="card">
+    <h2><span class="ts es" lang="es">Selecciona tu centro</span><span class="ts it" lang="it">Seleziona il tuo centro</span><span class="ts pt" lang="pt">Seleciona o teu centro</span><span class="ts fr" lang="fr">Sélectionnez votre centre</span></h2>
+    <div class="centros">
+<label for="c1">Centro 001</label>
+<label for="c2">Centro 002</label>
+<label for="c3">Centro 003</label>
+<label for="c4">Centro 004</label>
+<label for="c5">Centro 005</label>
+<label for="c6">Centro 006</label>
+<label for="c7">Centro 007</label>
+<label for="c8">Centro 008</label>
+<label for="c9">Centro 009</label>
+<label for="c10">Centro 010</label>
+<label for="c11">Centro 011</label>
+<label for="c12">Centro 012</label>
+<label for="c13">Centro 013</label>
+<label for="c14">Centro 014</label>
+<label for="c15">Centro 015</label>
+<label for="c16">Centro 016</label>
+<label for="c17">Centro 017</label>
+<label for="c18">Centro 018</label>
+<label for="c19">Centro 019</label>
+<label for="c20">Centro 020</label>
+<label for="c21">Centro 021</label>
+<label for="c22">Centro 022</label>
+<label for="c23">Centro 023</label>
+<label for="c24">Centro 024</label>
+<label for="c25">Centro 025</label>
+<label for="c26">Centro 026</label>
+<label for="c27">Centro 027</label>
+<label for="c28">Centro 028</label>
+<label for="c29">Centro 029</label>
+<label for="c30">Centro 030</label>
+<label for="c31">Centro 031</label>
+<label for="c32">Centro 032</label>
+<label for="c33">Centro 033</label>
+<label for="c34">Centro 034</label>
+<label for="c35">Centro 035</label>
+<label for="c36">Centro 036</label>
+<label for="c37">Centro 037</label>
+<label for="c38">Centro 038</label>
+<label for="c39">Centro 039</label>
+<label for="c40">Centro 040</label>
+<label for="c41">Centro 041</label>
+<label for="c42">Centro 042</label>
+<label for="c43">Centro 043</label>
+<label for="c44">Centro 044</label>
+<label for="c45">Centro 045</label>
+<label for="c46">Centro 046</label>
+<label for="c47">Centro 047</label>
+<label for="c48">Centro 048</label>
+<label for="c49">Centro 049</label>
+<label for="c50">Centro 050</label>
+    </div>
+  </section>
+
+  <p class="t es" lang="es">En cumplimiento del Reglamento (UE) 2016/679 (RGPD) y de la normativa aplicable, te informamos de cómo tratamos tus datos personales. [SUSTITUIR POR VUESTRO TEXTO]</p><p class="t it" lang="it">Ai sensi del Regolamento (UE) 2016/679 (GDPR) e della normativa applicabile, ti informiamo su come trattiamo i tuoi dati personali. [SOSTITUIRE CON IL VOSTRO TESTO]</p><p class="t pt" lang="pt">Em cumprimento do Regulamento (UE) 2016/679 (RGPD) e da legislação aplicável, informamos como tratamos os teus dados pessoais. [SUBSTITUIR PELO VOSSO TEXTO]</p><p class="t fr" lang="fr">Conformément au Règlement (UE) 2016/679 (RGPD) et à la réglementation applicable, nous vous informons de la manière dont nous traitons vos données personnelles. [REMPLACER PAR VOTRE TEXTE]</p>
+
+  <section class="card resp">
+    <h2><span class="ts es" lang="es">Responsable del tratamiento</span><span class="ts it" lang="it">Titolare del trattamento</span><span class="ts pt" lang="pt">Responsável pelo tratamento</span><span class="ts fr" lang="fr">Responsable du traitement</span></h2>
+    <div class="nosel"><p class="t es" lang="es">Selecciona tu centro para ver qué sociedad es responsable del tratamiento de tus datos.</p><p class="t it" lang="it">Seleziona il tuo centro per vedere quale società è titolare del trattamento dei tuoi dati.</p><p class="t pt" lang="pt">Seleciona o teu centro para ver qual a sociedade responsável pelo tratamento dos teus dados.</p><p class="t fr" lang="fr">Sélectionnez votre centre pour voir quelle société est responsable du traitement de vos données.</p></div>
+<dl class="soc soc-1">
+  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 1, S.L.]</dd>
+  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000001]</dd>
+  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 1, 28000 Madrid, España]</dd>
+  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo1@ejemplo.com]</dd>
+</dl>
+<dl class="soc soc-2">
+  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 2, S.L.]</dd>
+  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000002]</dd>
+  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 2, 28000 Madrid, España]</dd>
+  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo2@ejemplo.com]</dd>
+</dl>
+<dl class="soc soc-3">
+  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 3, S.L.]</dd>
+  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000003]</dd>
+  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 3, 28000 Madrid, España]</dd>
+  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo3@ejemplo.com]</dd>
+</dl>
+<dl class="soc soc-4">
+  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 4, S.L.]</dd>
+  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000004]</dd>
+  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 4, 28000 Madrid, España]</dd>
+  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo4@ejemplo.com]</dd>
+</dl>
+<dl class="soc soc-5">
+  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 5, S.L.]</dd>
+  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000005]</dd>
+  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 5, 28000 Madrid, España]</dd>
+  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo5@ejemplo.com]</dd>
+</dl>
+  </section>
+
+<div class="t es" lang="es"><h3>Finalidad</h3><p>[Texto sobre las finalidades del tratamiento.]</p><h3>Legitimación</h3><p>[Base jurídica del tratamiento.]</p><h3>Destinatarios</h3><p>[Destinatarios o categorías de destinatarios.]</p><h3>Conservación</h3><p>[Plazo de conservación de los datos.]</p><h3>Derechos</h3><p>[Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al contacto indicado arriba, así como reclamar ante la autoridad de control.]</p></div>
+<div class="t it" lang="it"><h3>Finalità</h3><p>[Testo sulle finalità del trattamento.]</p><h3>Base giuridica</h3><p>[Base giuridica del trattamento.]</p><h3>Destinatari</h3><p>[Destinatari o categorie di destinatari.]</p><h3>Conservazione</h3><p>[Periodo di conservazione dei dati.]</p><h3>Diritti</h3><p>[Puoi esercitare i diritti di accesso, rettifica, cancellazione, opposizione, limitazione e portabilità scrivendo al contatto indicato sopra, nonché proporre reclamo all'autorità di controllo.]</p></div>
+<div class="t pt" lang="pt"><h3>Finalidade</h3><p>[Texto sobre as finalidades do tratamento.]</p><h3>Fundamento jurídico</h3><p>[Fundamento jurídico do tratamento.]</p><h3>Destinatários</h3><p>[Destinatários ou categorias de destinatários.]</p><h3>Conservação</h3><p>[Prazo de conservação dos dados.]</p><h3>Direitos</h3><p>[Podes exercer os direitos de acesso, retificação, apagamento, oposição, limitação e portabilidade escrevendo para o contacto indicado acima, bem como apresentar reclamação à autoridade de controlo.]</p></div>
+<div class="t fr" lang="fr"><h3>Finalité</h3><p>[Texte sur les finalités du traitement.]</p><h3>Base juridique</h3><p>[Base juridique du traitement.]</p><h3>Destinataires</h3><p>[Destinataires ou catégories de destinataires.]</p><h3>Conservation</h3><p>[Durée de conservation des données.]</p><h3>Droits</h3><p>[Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité en écrivant au contact indiqué ci-dessus, ainsi qu'introduire une réclamation auprès de l'autorité de contrôle.]</p></div>
+</div>
+</body>
+</html>
