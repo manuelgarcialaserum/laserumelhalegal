@@ -8,8 +8,8 @@
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2330;background:#f4f5f7}
 .page{max-width:760px;margin:0 auto;padding:16px 20px 48px}
-.vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.t,.ts,.soc{display:none}
+.vh{position:fixed;top:0;left:0;opacity:0;width:1px;height:1px;pointer-events:none}
+.t,.ts,.soc,.reg,.nom{display:none}
 #l-es:checked ~ .page .t.es,
 #l-it:checked ~ .page .t.it,
 #l-pt:checked ~ .page .t.pt,
@@ -18,19 +18,36 @@ body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,san
 #l-it:checked ~ .page .ts.it,
 #l-pt:checked ~ .page .ts.pt,
 #l-fr:checked ~ .page .ts.fr{display:inline}
-.s1:checked ~ .page .soc-1{display:grid}
-.s2:checked ~ .page .soc-2{display:grid}
-.s3:checked ~ .page .soc-3{display:grid}
-.s4:checked ~ .page .soc-4{display:grid}
-.s5:checked ~ .page .soc-5{display:grid}
-.c:checked ~ .page .nosel{display:none}
+.s1:checked ~ .page .soc-1{display:block}
+.s2:checked ~ .page .soc-2{display:block}
+.s3:checked ~ .page .soc-3{display:block}
+.s4:checked ~ .page .soc-4{display:block}
+.s5:checked ~ .page .soc-5{display:block}
+.c:checked ~ .page .nosel,.r:checked ~ .page .noreg{display:none}
 .langs{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
-.langs label,.centros label{cursor:pointer;border:1px solid #c9ced6;background:#fff;border-radius:6px;padding:4px 10px;font-size:14px;user-select:none}
-.langs label:hover,.centros label:hover{border-color:#1f3a5f}
+.langs label,.regiones label,.centros label{cursor:pointer;border:1px solid #c9ced6;background:#fff;border-radius:6px;padding:4px 10px;font-size:14px;user-select:none}
+.langs label:hover,.regiones label:hover,.centros label:hover{border-color:#1f3a5f}
 #l-es:checked ~ .page label[for=l-es],
 #l-it:checked ~ .page label[for=l-it],
 #l-pt:checked ~ .page label[for=l-pt],
 #l-fr:checked ~ .page label[for=l-fr]{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+#r1:checked ~ .page label[for=r1],
+#r2:checked ~ .page label[for=r2],
+#r3:checked ~ .page label[for=r3],
+#r4:checked ~ .page label[for=r4],
+#r5:checked ~ .page label[for=r5],
+#r6:checked ~ .page label[for=r6],
+#r7:checked ~ .page label[for=r7],
+#r8:checked ~ .page label[for=r8],
+#r9:checked ~ .page label[for=r9],
+#r10:checked ~ .page label[for=r10],
+#r11:checked ~ .page label[for=r11],
+#r12:checked ~ .page label[for=r12],
+#r13:checked ~ .page label[for=r13],
+#r14:checked ~ .page label[for=r14],
+#r15:checked ~ .page label[for=r15],
+#r16:checked ~ .page label[for=r16],
+#r17:checked ~ .page label[for=r17]{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
 #c1:checked ~ .page label[for=c1],
 #c2:checked ~ .page label[for=c2],
 #c3:checked ~ .page label[for=c3],
@@ -80,20 +97,357 @@ body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,san
 #c47:checked ~ .page label[for=c47],
 #c48:checked ~ .page label[for=c48],
 #c49:checked ~ .page label[for=c49],
-#c50:checked ~ .page label[for=c50]{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+#c50:checked ~ .page label[for=c50],
+#c51:checked ~ .page label[for=c51],
+#c52:checked ~ .page label[for=c52],
+#c53:checked ~ .page label[for=c53],
+#c54:checked ~ .page label[for=c54],
+#c55:checked ~ .page label[for=c55],
+#c56:checked ~ .page label[for=c56],
+#c57:checked ~ .page label[for=c57],
+#c58:checked ~ .page label[for=c58],
+#c59:checked ~ .page label[for=c59],
+#c60:checked ~ .page label[for=c60],
+#c61:checked ~ .page label[for=c61],
+#c62:checked ~ .page label[for=c62],
+#c63:checked ~ .page label[for=c63],
+#c64:checked ~ .page label[for=c64],
+#c65:checked ~ .page label[for=c65],
+#c66:checked ~ .page label[for=c66],
+#c67:checked ~ .page label[for=c67],
+#c68:checked ~ .page label[for=c68],
+#c69:checked ~ .page label[for=c69],
+#c70:checked ~ .page label[for=c70],
+#c71:checked ~ .page label[for=c71],
+#c72:checked ~ .page label[for=c72],
+#c73:checked ~ .page label[for=c73],
+#c74:checked ~ .page label[for=c74],
+#c75:checked ~ .page label[for=c75],
+#c76:checked ~ .page label[for=c76],
+#c77:checked ~ .page label[for=c77],
+#c78:checked ~ .page label[for=c78],
+#c79:checked ~ .page label[for=c79],
+#c80:checked ~ .page label[for=c80],
+#c81:checked ~ .page label[for=c81],
+#c82:checked ~ .page label[for=c82],
+#c83:checked ~ .page label[for=c83],
+#c84:checked ~ .page label[for=c84],
+#c85:checked ~ .page label[for=c85],
+#c86:checked ~ .page label[for=c86],
+#c87:checked ~ .page label[for=c87],
+#c88:checked ~ .page label[for=c88],
+#c89:checked ~ .page label[for=c89],
+#c90:checked ~ .page label[for=c90],
+#c91:checked ~ .page label[for=c91],
+#c92:checked ~ .page label[for=c92],
+#c93:checked ~ .page label[for=c93],
+#c94:checked ~ .page label[for=c94],
+#c95:checked ~ .page label[for=c95],
+#c96:checked ~ .page label[for=c96],
+#c97:checked ~ .page label[for=c97],
+#c98:checked ~ .page label[for=c98],
+#c99:checked ~ .page label[for=c99],
+#c100:checked ~ .page label[for=c100],
+#c101:checked ~ .page label[for=c101],
+#c102:checked ~ .page label[for=c102],
+#c103:checked ~ .page label[for=c103],
+#c104:checked ~ .page label[for=c104],
+#c105:checked ~ .page label[for=c105],
+#c106:checked ~ .page label[for=c106],
+#c107:checked ~ .page label[for=c107],
+#c108:checked ~ .page label[for=c108],
+#c109:checked ~ .page label[for=c109],
+#c110:checked ~ .page label[for=c110],
+#c111:checked ~ .page label[for=c111],
+#c112:checked ~ .page label[for=c112],
+#c113:checked ~ .page label[for=c113],
+#c114:checked ~ .page label[for=c114],
+#c115:checked ~ .page label[for=c115],
+#c116:checked ~ .page label[for=c116],
+#c117:checked ~ .page label[for=c117],
+#c118:checked ~ .page label[for=c118],
+#c119:checked ~ .page label[for=c119],
+#c120:checked ~ .page label[for=c120],
+#c121:checked ~ .page label[for=c121],
+#c122:checked ~ .page label[for=c122],
+#c123:checked ~ .page label[for=c123],
+#c124:checked ~ .page label[for=c124],
+#c125:checked ~ .page label[for=c125],
+#c126:checked ~ .page label[for=c126],
+#c127:checked ~ .page label[for=c127],
+#c128:checked ~ .page label[for=c128],
+#c129:checked ~ .page label[for=c129],
+#c130:checked ~ .page label[for=c130],
+#c131:checked ~ .page label[for=c131],
+#c132:checked ~ .page label[for=c132],
+#c133:checked ~ .page label[for=c133],
+#c134:checked ~ .page label[for=c134],
+#c135:checked ~ .page label[for=c135],
+#c136:checked ~ .page label[for=c136],
+#c137:checked ~ .page label[for=c137],
+#c138:checked ~ .page label[for=c138],
+#c139:checked ~ .page label[for=c139],
+#c140:checked ~ .page label[for=c140],
+#c141:checked ~ .page label[for=c141],
+#c142:checked ~ .page label[for=c142],
+#c143:checked ~ .page label[for=c143],
+#c144:checked ~ .page label[for=c144],
+#c145:checked ~ .page label[for=c145],
+#c146:checked ~ .page label[for=c146],
+#c147:checked ~ .page label[for=c147],
+#c148:checked ~ .page label[for=c148],
+#c149:checked ~ .page label[for=c149],
+#c150:checked ~ .page label[for=c150],
+#c151:checked ~ .page label[for=c151],
+#c152:checked ~ .page label[for=c152],
+#c153:checked ~ .page label[for=c153],
+#c154:checked ~ .page label[for=c154],
+#c155:checked ~ .page label[for=c155],
+#c156:checked ~ .page label[for=c156],
+#c157:checked ~ .page label[for=c157],
+#c158:checked ~ .page label[for=c158],
+#c159:checked ~ .page label[for=c159],
+#c160:checked ~ .page label[for=c160],
+#c161:checked ~ .page label[for=c161],
+#c162:checked ~ .page label[for=c162],
+#c163:checked ~ .page label[for=c163],
+#c164:checked ~ .page label[for=c164],
+#c165:checked ~ .page label[for=c165],
+#c166:checked ~ .page label[for=c166],
+#c167:checked ~ .page label[for=c167],
+#c168:checked ~ .page label[for=c168],
+#c169:checked ~ .page label[for=c169],
+#c170:checked ~ .page label[for=c170],
+#c171:checked ~ .page label[for=c171],
+#c172:checked ~ .page label[for=c172],
+#c173:checked ~ .page label[for=c173],
+#c174:checked ~ .page label[for=c174],
+#c175:checked ~ .page label[for=c175],
+#c176:checked ~ .page label[for=c176],
+#c177:checked ~ .page label[for=c177],
+#c178:checked ~ .page label[for=c178],
+#c179:checked ~ .page label[for=c179],
+#c180:checked ~ .page label[for=c180],
+#c181:checked ~ .page label[for=c181],
+#c182:checked ~ .page label[for=c182],
+#c183:checked ~ .page label[for=c183],
+#c184:checked ~ .page label[for=c184]{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+#r1:checked ~ .page .reg-1,
+#r2:checked ~ .page .reg-2,
+#r3:checked ~ .page .reg-3,
+#r4:checked ~ .page .reg-4,
+#r5:checked ~ .page .reg-5,
+#r6:checked ~ .page .reg-6,
+#r7:checked ~ .page .reg-7,
+#r8:checked ~ .page .reg-8,
+#r9:checked ~ .page .reg-9,
+#r10:checked ~ .page .reg-10,
+#r11:checked ~ .page .reg-11,
+#r12:checked ~ .page .reg-12,
+#r13:checked ~ .page .reg-13,
+#r14:checked ~ .page .reg-14,
+#r15:checked ~ .page .reg-15,
+#r16:checked ~ .page .reg-16,
+#r17:checked ~ .page .reg-17{display:grid}
+#c1:checked ~ .page .n1,
+#c2:checked ~ .page .n2,
+#c3:checked ~ .page .n3,
+#c4:checked ~ .page .n4,
+#c5:checked ~ .page .n5,
+#c6:checked ~ .page .n6,
+#c7:checked ~ .page .n7,
+#c8:checked ~ .page .n8,
+#c9:checked ~ .page .n9,
+#c10:checked ~ .page .n10,
+#c11:checked ~ .page .n11,
+#c12:checked ~ .page .n12,
+#c13:checked ~ .page .n13,
+#c14:checked ~ .page .n14,
+#c15:checked ~ .page .n15,
+#c16:checked ~ .page .n16,
+#c17:checked ~ .page .n17,
+#c18:checked ~ .page .n18,
+#c19:checked ~ .page .n19,
+#c20:checked ~ .page .n20,
+#c21:checked ~ .page .n21,
+#c22:checked ~ .page .n22,
+#c23:checked ~ .page .n23,
+#c24:checked ~ .page .n24,
+#c25:checked ~ .page .n25,
+#c26:checked ~ .page .n26,
+#c27:checked ~ .page .n27,
+#c28:checked ~ .page .n28,
+#c29:checked ~ .page .n29,
+#c30:checked ~ .page .n30,
+#c31:checked ~ .page .n31,
+#c32:checked ~ .page .n32,
+#c33:checked ~ .page .n33,
+#c34:checked ~ .page .n34,
+#c35:checked ~ .page .n35,
+#c36:checked ~ .page .n36,
+#c37:checked ~ .page .n37,
+#c38:checked ~ .page .n38,
+#c39:checked ~ .page .n39,
+#c40:checked ~ .page .n40,
+#c41:checked ~ .page .n41,
+#c42:checked ~ .page .n42,
+#c43:checked ~ .page .n43,
+#c44:checked ~ .page .n44,
+#c45:checked ~ .page .n45,
+#c46:checked ~ .page .n46,
+#c47:checked ~ .page .n47,
+#c48:checked ~ .page .n48,
+#c49:checked ~ .page .n49,
+#c50:checked ~ .page .n50,
+#c51:checked ~ .page .n51,
+#c52:checked ~ .page .n52,
+#c53:checked ~ .page .n53,
+#c54:checked ~ .page .n54,
+#c55:checked ~ .page .n55,
+#c56:checked ~ .page .n56,
+#c57:checked ~ .page .n57,
+#c58:checked ~ .page .n58,
+#c59:checked ~ .page .n59,
+#c60:checked ~ .page .n60,
+#c61:checked ~ .page .n61,
+#c62:checked ~ .page .n62,
+#c63:checked ~ .page .n63,
+#c64:checked ~ .page .n64,
+#c65:checked ~ .page .n65,
+#c66:checked ~ .page .n66,
+#c67:checked ~ .page .n67,
+#c68:checked ~ .page .n68,
+#c69:checked ~ .page .n69,
+#c70:checked ~ .page .n70,
+#c71:checked ~ .page .n71,
+#c72:checked ~ .page .n72,
+#c73:checked ~ .page .n73,
+#c74:checked ~ .page .n74,
+#c75:checked ~ .page .n75,
+#c76:checked ~ .page .n76,
+#c77:checked ~ .page .n77,
+#c78:checked ~ .page .n78,
+#c79:checked ~ .page .n79,
+#c80:checked ~ .page .n80,
+#c81:checked ~ .page .n81,
+#c82:checked ~ .page .n82,
+#c83:checked ~ .page .n83,
+#c84:checked ~ .page .n84,
+#c85:checked ~ .page .n85,
+#c86:checked ~ .page .n86,
+#c87:checked ~ .page .n87,
+#c88:checked ~ .page .n88,
+#c89:checked ~ .page .n89,
+#c90:checked ~ .page .n90,
+#c91:checked ~ .page .n91,
+#c92:checked ~ .page .n92,
+#c93:checked ~ .page .n93,
+#c94:checked ~ .page .n94,
+#c95:checked ~ .page .n95,
+#c96:checked ~ .page .n96,
+#c97:checked ~ .page .n97,
+#c98:checked ~ .page .n98,
+#c99:checked ~ .page .n99,
+#c100:checked ~ .page .n100,
+#c101:checked ~ .page .n101,
+#c102:checked ~ .page .n102,
+#c103:checked ~ .page .n103,
+#c104:checked ~ .page .n104,
+#c105:checked ~ .page .n105,
+#c106:checked ~ .page .n106,
+#c107:checked ~ .page .n107,
+#c108:checked ~ .page .n108,
+#c109:checked ~ .page .n109,
+#c110:checked ~ .page .n110,
+#c111:checked ~ .page .n111,
+#c112:checked ~ .page .n112,
+#c113:checked ~ .page .n113,
+#c114:checked ~ .page .n114,
+#c115:checked ~ .page .n115,
+#c116:checked ~ .page .n116,
+#c117:checked ~ .page .n117,
+#c118:checked ~ .page .n118,
+#c119:checked ~ .page .n119,
+#c120:checked ~ .page .n120,
+#c121:checked ~ .page .n121,
+#c122:checked ~ .page .n122,
+#c123:checked ~ .page .n123,
+#c124:checked ~ .page .n124,
+#c125:checked ~ .page .n125,
+#c126:checked ~ .page .n126,
+#c127:checked ~ .page .n127,
+#c128:checked ~ .page .n128,
+#c129:checked ~ .page .n129,
+#c130:checked ~ .page .n130,
+#c131:checked ~ .page .n131,
+#c132:checked ~ .page .n132,
+#c133:checked ~ .page .n133,
+#c134:checked ~ .page .n134,
+#c135:checked ~ .page .n135,
+#c136:checked ~ .page .n136,
+#c137:checked ~ .page .n137,
+#c138:checked ~ .page .n138,
+#c139:checked ~ .page .n139,
+#c140:checked ~ .page .n140,
+#c141:checked ~ .page .n141,
+#c142:checked ~ .page .n142,
+#c143:checked ~ .page .n143,
+#c144:checked ~ .page .n144,
+#c145:checked ~ .page .n145,
+#c146:checked ~ .page .n146,
+#c147:checked ~ .page .n147,
+#c148:checked ~ .page .n148,
+#c149:checked ~ .page .n149,
+#c150:checked ~ .page .n150,
+#c151:checked ~ .page .n151,
+#c152:checked ~ .page .n152,
+#c153:checked ~ .page .n153,
+#c154:checked ~ .page .n154,
+#c155:checked ~ .page .n155,
+#c156:checked ~ .page .n156,
+#c157:checked ~ .page .n157,
+#c158:checked ~ .page .n158,
+#c159:checked ~ .page .n159,
+#c160:checked ~ .page .n160,
+#c161:checked ~ .page .n161,
+#c162:checked ~ .page .n162,
+#c163:checked ~ .page .n163,
+#c164:checked ~ .page .n164,
+#c165:checked ~ .page .n165,
+#c166:checked ~ .page .n166,
+#c167:checked ~ .page .n167,
+#c168:checked ~ .page .n168,
+#c169:checked ~ .page .n169,
+#c170:checked ~ .page .n170,
+#c171:checked ~ .page .n171,
+#c172:checked ~ .page .n172,
+#c173:checked ~ .page .n173,
+#c174:checked ~ .page .n174,
+#c175:checked ~ .page .n175,
+#c176:checked ~ .page .n176,
+#c177:checked ~ .page .n177,
+#c178:checked ~ .page .n178,
+#c179:checked ~ .page .n179,
+#c180:checked ~ .page .n180,
+#c181:checked ~ .page .n181,
+#c182:checked ~ .page .n182,
+#c183:checked ~ .page .n183,
+#c184:checked ~ .page .n184{display:inline}
 
-.vh:focus-visible ~ .page{}
+.regiones{display:flex;flex-wrap:wrap;gap:6px}
 h1{font-size:1.6rem;line-height:1.25;margin:20px 0 12px}
 h2{font-size:1.05rem;margin:24px 0 8px}
 h3{font-size:1rem;margin:20px 0 4px}
 .card{background:#fff;border:1px solid #e1e4e8;border-radius:10px;padding:16px 18px;margin:12px 0}
-.centros{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;max-height:240px;overflow:auto;padding:2px}
+.reg{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;max-height:260px;overflow:auto;padding:2px}
 .centros label{text-align:center}
 .resp{border-left:4px solid #1f3a5f}
-.resp dl{grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0 0}
+.resp dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0 0}
+.nomc{margin:0}
 .resp dt{font-weight:600;color:#4a5361}
-.resp dd{margin:0}
-.nosel{color:#6b7380;font-style:italic;margin:8px 0 0}
+.resp dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:560px){.resp dl{grid-template-columns:1fr;gap:0}.resp dd{margin-bottom:10px}}
+.nosel,.noreg{color:#6b7380;font-style:italic;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -102,56 +456,207 @@ h3{font-size:1rem;margin:20px 0 4px}
 <input class="vh" type="radio" name="lang" id="l-it">
 <input class="vh" type="radio" name="lang" id="l-pt">
 <input class="vh" type="radio" name="lang" id="l-fr">
+<input class="vh r" type="radio" name="region" id="r1">
+<input class="vh r" type="radio" name="region" id="r2">
+<input class="vh r" type="radio" name="region" id="r3">
+<input class="vh r" type="radio" name="region" id="r4">
+<input class="vh r" type="radio" name="region" id="r5">
+<input class="vh r" type="radio" name="region" id="r6">
+<input class="vh r" type="radio" name="region" id="r7">
+<input class="vh r" type="radio" name="region" id="r8">
+<input class="vh r" type="radio" name="region" id="r9">
+<input class="vh r" type="radio" name="region" id="r10">
+<input class="vh r" type="radio" name="region" id="r11">
+<input class="vh r" type="radio" name="region" id="r12">
+<input class="vh r" type="radio" name="region" id="r13">
+<input class="vh r" type="radio" name="region" id="r14">
+<input class="vh r" type="radio" name="region" id="r15">
+<input class="vh r" type="radio" name="region" id="r16">
+<input class="vh r" type="radio" name="region" id="r17">
 <input class="vh c s1" type="radio" name="centro" id="c1">
 <input class="vh c s1" type="radio" name="centro" id="c2">
-<input class="vh c s1" type="radio" name="centro" id="c3">
-<input class="vh c s1" type="radio" name="centro" id="c4">
-<input class="vh c s1" type="radio" name="centro" id="c5">
-<input class="vh c s1" type="radio" name="centro" id="c6">
-<input class="vh c s1" type="radio" name="centro" id="c7">
-<input class="vh c s1" type="radio" name="centro" id="c8">
-<input class="vh c s1" type="radio" name="centro" id="c9">
-<input class="vh c s1" type="radio" name="centro" id="c10">
-<input class="vh c s2" type="radio" name="centro" id="c11">
-<input class="vh c s2" type="radio" name="centro" id="c12">
-<input class="vh c s2" type="radio" name="centro" id="c13">
+<input class="vh c s4" type="radio" name="centro" id="c3">
+<input class="vh c s2" type="radio" name="centro" id="c4">
+<input class="vh c s3" type="radio" name="centro" id="c5">
+<input class="vh c s4" type="radio" name="centro" id="c6">
+<input class="vh c s5" type="radio" name="centro" id="c7">
+<input class="vh c s5" type="radio" name="centro" id="c8">
+<input class="vh c s4" type="radio" name="centro" id="c9">
+<input class="vh c s4" type="radio" name="centro" id="c10">
+<input class="vh c s5" type="radio" name="centro" id="c11">
+<input class="vh c s5" type="radio" name="centro" id="c12">
+<input class="vh c s3" type="radio" name="centro" id="c13">
 <input class="vh c s2" type="radio" name="centro" id="c14">
-<input class="vh c s2" type="radio" name="centro" id="c15">
-<input class="vh c s2" type="radio" name="centro" id="c16">
-<input class="vh c s2" type="radio" name="centro" id="c17">
-<input class="vh c s2" type="radio" name="centro" id="c18">
-<input class="vh c s2" type="radio" name="centro" id="c19">
-<input class="vh c s2" type="radio" name="centro" id="c20">
+<input class="vh c s5" type="radio" name="centro" id="c15">
+<input class="vh c s4" type="radio" name="centro" id="c16">
+<input class="vh c s3" type="radio" name="centro" id="c17">
+<input class="vh c s4" type="radio" name="centro" id="c18">
+<input class="vh c s4" type="radio" name="centro" id="c19">
+<input class="vh c s3" type="radio" name="centro" id="c20">
 <input class="vh c s3" type="radio" name="centro" id="c21">
-<input class="vh c s3" type="radio" name="centro" id="c22">
-<input class="vh c s3" type="radio" name="centro" id="c23">
-<input class="vh c s3" type="radio" name="centro" id="c24">
-<input class="vh c s3" type="radio" name="centro" id="c25">
-<input class="vh c s3" type="radio" name="centro" id="c26">
-<input class="vh c s3" type="radio" name="centro" id="c27">
-<input class="vh c s3" type="radio" name="centro" id="c28">
-<input class="vh c s3" type="radio" name="centro" id="c29">
-<input class="vh c s3" type="radio" name="centro" id="c30">
+<input class="vh c s4" type="radio" name="centro" id="c22">
+<input class="vh c s4" type="radio" name="centro" id="c23">
+<input class="vh c s4" type="radio" name="centro" id="c24">
+<input class="vh c s4" type="radio" name="centro" id="c25">
+<input class="vh c s4" type="radio" name="centro" id="c26">
+<input class="vh c s4" type="radio" name="centro" id="c27">
+<input class="vh c s4" type="radio" name="centro" id="c28">
+<input class="vh c s4" type="radio" name="centro" id="c29">
+<input class="vh c s4" type="radio" name="centro" id="c30">
 <input class="vh c s4" type="radio" name="centro" id="c31">
 <input class="vh c s4" type="radio" name="centro" id="c32">
-<input class="vh c s4" type="radio" name="centro" id="c33">
+<input class="vh c s2" type="radio" name="centro" id="c33">
 <input class="vh c s4" type="radio" name="centro" id="c34">
-<input class="vh c s4" type="radio" name="centro" id="c35">
-<input class="vh c s4" type="radio" name="centro" id="c36">
-<input class="vh c s4" type="radio" name="centro" id="c37">
+<input class="vh c s3" type="radio" name="centro" id="c35">
+<input class="vh c s2" type="radio" name="centro" id="c36">
+<input class="vh c s2" type="radio" name="centro" id="c37">
 <input class="vh c s4" type="radio" name="centro" id="c38">
 <input class="vh c s4" type="radio" name="centro" id="c39">
-<input class="vh c s4" type="radio" name="centro" id="c40">
-<input class="vh c s5" type="radio" name="centro" id="c41">
-<input class="vh c s5" type="radio" name="centro" id="c42">
-<input class="vh c s5" type="radio" name="centro" id="c43">
-<input class="vh c s5" type="radio" name="centro" id="c44">
-<input class="vh c s5" type="radio" name="centro" id="c45">
-<input class="vh c s5" type="radio" name="centro" id="c46">
-<input class="vh c s5" type="radio" name="centro" id="c47">
-<input class="vh c s5" type="radio" name="centro" id="c48">
-<input class="vh c s5" type="radio" name="centro" id="c49">
-<input class="vh c s5" type="radio" name="centro" id="c50">
+<input class="vh c s3" type="radio" name="centro" id="c40">
+<input class="vh c s3" type="radio" name="centro" id="c41">
+<input class="vh c s2" type="radio" name="centro" id="c42">
+<input class="vh c s2" type="radio" name="centro" id="c43">
+<input class="vh c s3" type="radio" name="centro" id="c44">
+<input class="vh c s4" type="radio" name="centro" id="c45">
+<input class="vh c s3" type="radio" name="centro" id="c46">
+<input class="vh c s3" type="radio" name="centro" id="c47">
+<input class="vh c s2" type="radio" name="centro" id="c48">
+<input class="vh c s2" type="radio" name="centro" id="c49">
+<input class="vh c s4" type="radio" name="centro" id="c50">
+<input class="vh c s5" type="radio" name="centro" id="c51">
+<input class="vh c s5" type="radio" name="centro" id="c52">
+<input class="vh c s1" type="radio" name="centro" id="c53">
+<input class="vh c s5" type="radio" name="centro" id="c54">
+<input class="vh c s3" type="radio" name="centro" id="c55">
+<input class="vh c s4" type="radio" name="centro" id="c56">
+<input class="vh c s4" type="radio" name="centro" id="c57">
+<input class="vh c s4" type="radio" name="centro" id="c58">
+<input class="vh c s4" type="radio" name="centro" id="c59">
+<input class="vh c s5" type="radio" name="centro" id="c60">
+<input class="vh c s5" type="radio" name="centro" id="c61">
+<input class="vh c s4" type="radio" name="centro" id="c62">
+<input class="vh c s3" type="radio" name="centro" id="c63">
+<input class="vh c s4" type="radio" name="centro" id="c64">
+<input class="vh c s2" type="radio" name="centro" id="c65">
+<input class="vh c s4" type="radio" name="centro" id="c66">
+<input class="vh c s5" type="radio" name="centro" id="c67">
+<input class="vh c s2" type="radio" name="centro" id="c68">
+<input class="vh c s4" type="radio" name="centro" id="c69">
+<input class="vh c s4" type="radio" name="centro" id="c70">
+<input class="vh c s5" type="radio" name="centro" id="c71">
+<input class="vh c s4" type="radio" name="centro" id="c72">
+<input class="vh c s4" type="radio" name="centro" id="c73">
+<input class="vh c s4" type="radio" name="centro" id="c74">
+<input class="vh c s4" type="radio" name="centro" id="c75">
+<input class="vh c s3" type="radio" name="centro" id="c76">
+<input class="vh c s4" type="radio" name="centro" id="c77">
+<input class="vh c s2" type="radio" name="centro" id="c78">
+<input class="vh c s5" type="radio" name="centro" id="c79">
+<input class="vh c s4" type="radio" name="centro" id="c80">
+<input class="vh c s4" type="radio" name="centro" id="c81">
+<input class="vh c s4" type="radio" name="centro" id="c82">
+<input class="vh c s2" type="radio" name="centro" id="c83">
+<input class="vh c s2" type="radio" name="centro" id="c84">
+<input class="vh c s1" type="radio" name="centro" id="c85">
+<input class="vh c s3" type="radio" name="centro" id="c86">
+<input class="vh c s3" type="radio" name="centro" id="c87">
+<input class="vh c s3" type="radio" name="centro" id="c88">
+<input class="vh c s3" type="radio" name="centro" id="c89">
+<input class="vh c s3" type="radio" name="centro" id="c90">
+<input class="vh c s3" type="radio" name="centro" id="c91">
+<input class="vh c s3" type="radio" name="centro" id="c92">
+<input class="vh c s3" type="radio" name="centro" id="c93">
+<input class="vh c s3" type="radio" name="centro" id="c94">
+<input class="vh c s3" type="radio" name="centro" id="c95">
+<input class="vh c s3" type="radio" name="centro" id="c96">
+<input class="vh c s3" type="radio" name="centro" id="c97">
+<input class="vh c s3" type="radio" name="centro" id="c98">
+<input class="vh c s3" type="radio" name="centro" id="c99">
+<input class="vh c s3" type="radio" name="centro" id="c100">
+<input class="vh c s3" type="radio" name="centro" id="c101">
+<input class="vh c s3" type="radio" name="centro" id="c102">
+<input class="vh c s4" type="radio" name="centro" id="c103">
+<input class="vh c s2" type="radio" name="centro" id="c104">
+<input class="vh c s3" type="radio" name="centro" id="c105">
+<input class="vh c s5" type="radio" name="centro" id="c106">
+<input class="vh c s5" type="radio" name="centro" id="c107">
+<input class="vh c s5" type="radio" name="centro" id="c108">
+<input class="vh c s4" type="radio" name="centro" id="c109">
+<input class="vh c s4" type="radio" name="centro" id="c110">
+<input class="vh c s4" type="radio" name="centro" id="c111">
+<input class="vh c s4" type="radio" name="centro" id="c112">
+<input class="vh c s2" type="radio" name="centro" id="c113">
+<input class="vh c s3" type="radio" name="centro" id="c114">
+<input class="vh c s5" type="radio" name="centro" id="c115">
+<input class="vh c s4" type="radio" name="centro" id="c116">
+<input class="vh c s4" type="radio" name="centro" id="c117">
+<input class="vh c s3" type="radio" name="centro" id="c118">
+<input class="vh c s3" type="radio" name="centro" id="c119">
+<input class="vh c s1" type="radio" name="centro" id="c120">
+<input class="vh c s4" type="radio" name="centro" id="c121">
+<input class="vh c s4" type="radio" name="centro" id="c122">
+<input class="vh c s4" type="radio" name="centro" id="c123">
+<input class="vh c s4" type="radio" name="centro" id="c124">
+<input class="vh c s3" type="radio" name="centro" id="c125">
+<input class="vh c s3" type="radio" name="centro" id="c126">
+<input class="vh c s3" type="radio" name="centro" id="c127">
+<input class="vh c s4" type="radio" name="centro" id="c128">
+<input class="vh c s1" type="radio" name="centro" id="c129">
+<input class="vh c s3" type="radio" name="centro" id="c130">
+<input class="vh c s5" type="radio" name="centro" id="c131">
+<input class="vh c s3" type="radio" name="centro" id="c132">
+<input class="vh c s5" type="radio" name="centro" id="c133">
+<input class="vh c s2" type="radio" name="centro" id="c134">
+<input class="vh c s4" type="radio" name="centro" id="c135">
+<input class="vh c s4" type="radio" name="centro" id="c136">
+<input class="vh c s4" type="radio" name="centro" id="c137">
+<input class="vh c s4" type="radio" name="centro" id="c138">
+<input class="vh c s4" type="radio" name="centro" id="c139">
+<input class="vh c s2" type="radio" name="centro" id="c140">
+<input class="vh c s4" type="radio" name="centro" id="c141">
+<input class="vh c s4" type="radio" name="centro" id="c142">
+<input class="vh c s2" type="radio" name="centro" id="c143">
+<input class="vh c s4" type="radio" name="centro" id="c144">
+<input class="vh c s4" type="radio" name="centro" id="c145">
+<input class="vh c s4" type="radio" name="centro" id="c146">
+<input class="vh c s4" type="radio" name="centro" id="c147">
+<input class="vh c s4" type="radio" name="centro" id="c148">
+<input class="vh c s1" type="radio" name="centro" id="c149">
+<input class="vh c s4" type="radio" name="centro" id="c150">
+<input class="vh c s2" type="radio" name="centro" id="c151">
+<input class="vh c s2" type="radio" name="centro" id="c152">
+<input class="vh c s2" type="radio" name="centro" id="c153">
+<input class="vh c s2" type="radio" name="centro" id="c154">
+<input class="vh c s2" type="radio" name="centro" id="c155">
+<input class="vh c s4" type="radio" name="centro" id="c156">
+<input class="vh c s4" type="radio" name="centro" id="c157">
+<input class="vh c s4" type="radio" name="centro" id="c158">
+<input class="vh c s3" type="radio" name="centro" id="c159">
+<input class="vh c s5" type="radio" name="centro" id="c160">
+<input class="vh c s4" type="radio" name="centro" id="c161">
+<input class="vh c s3" type="radio" name="centro" id="c162">
+<input class="vh c s4" type="radio" name="centro" id="c163">
+<input class="vh c s5" type="radio" name="centro" id="c164">
+<input class="vh c s2" type="radio" name="centro" id="c165">
+<input class="vh c s4" type="radio" name="centro" id="c166">
+<input class="vh c s4" type="radio" name="centro" id="c167">
+<input class="vh c s4" type="radio" name="centro" id="c168">
+<input class="vh c s4" type="radio" name="centro" id="c169">
+<input class="vh c s4" type="radio" name="centro" id="c170">
+<input class="vh c s4" type="radio" name="centro" id="c171">
+<input class="vh c s4" type="radio" name="centro" id="c172">
+<input class="vh c s4" type="radio" name="centro" id="c173">
+<input class="vh c s5" type="radio" name="centro" id="c174">
+<input class="vh c s1" type="radio" name="centro" id="c175">
+<input class="vh c s1" type="radio" name="centro" id="c176">
+<input class="vh c s4" type="radio" name="centro" id="c177">
+<input class="vh c s1" type="radio" name="centro" id="c178">
+<input class="vh c s4" type="radio" name="centro" id="c179">
+<input class="vh c s4" type="radio" name="centro" id="c180">
+<input class="vh c s4" type="radio" name="centro" id="c181">
+<input class="vh c s3" type="radio" name="centro" id="c182">
+<input class="vh c s4" type="radio" name="centro" id="c183">
+<input class="vh c s4" type="radio" name="centro" id="c184">
 
 <div class="page">
   <nav class="langs" aria-label="Idioma / Lingua / Idioma / Langue"><label for="l-es" lang="es">Español</label><label for="l-it" lang="it">Italiano</label><label for="l-pt" lang="pt">Português</label><label for="l-fr" lang="fr">Français</label></nav>
@@ -159,102 +664,509 @@ h3{font-size:1rem;margin:20px 0 4px}
   <h1><span class="ts es" lang="es">Información sobre Protección de Datos</span><span class="ts it" lang="it">Informativa sulla protezione dei dati</span><span class="ts pt" lang="pt">Informação sobre Proteção de Dados</span><span class="ts fr" lang="fr">Informations sur la protection des données</span></h1>
 
   <section class="card">
+    <h2><span class="ts es" lang="es">Selecciona tu comunidad autónoma</span><span class="ts it" lang="it">Seleziona la tua comunità autonoma</span><span class="ts pt" lang="pt">Seleciona a tua comunidade autónoma</span><span class="ts fr" lang="fr">Sélectionnez votre communauté autonome</span></h2>
+    <div class="regiones">
+<label for="r1">Andalucía</label>
+<label for="r2">Aragón</label>
+<label for="r3">Asturias</label>
+<label for="r4">Baleares</label>
+<label for="r5">Canarias</label>
+<label for="r6">Cantabria</label>
+<label for="r7">Castilla y León</label>
+<label for="r8">Castilla-La Mancha</label>
+<label for="r9">Cataluña</label>
+<label for="r10">Comunidad Valenciana</label>
+<label for="r11">Extremadura</label>
+<label for="r12">Galicia</label>
+<label for="r13">La Rioja</label>
+<label for="r14">Madrid</label>
+<label for="r15">Murcia</label>
+<label for="r16">Navarra</label>
+<label for="r17">País Vasco</label>
+    </div>
     <h2><span class="ts es" lang="es">Selecciona tu centro</span><span class="ts it" lang="it">Seleziona il tuo centro</span><span class="ts pt" lang="pt">Seleciona o teu centro</span><span class="ts fr" lang="fr">Sélectionnez votre centre</span></h2>
-    <div class="centros">
-<label for="c1">Centro 001</label>
-<label for="c2">Centro 002</label>
-<label for="c3">Centro 003</label>
-<label for="c4">Centro 004</label>
-<label for="c5">Centro 005</label>
-<label for="c6">Centro 006</label>
-<label for="c7">Centro 007</label>
-<label for="c8">Centro 008</label>
-<label for="c9">Centro 009</label>
-<label for="c10">Centro 010</label>
-<label for="c11">Centro 011</label>
-<label for="c12">Centro 012</label>
-<label for="c13">Centro 013</label>
-<label for="c14">Centro 014</label>
-<label for="c15">Centro 015</label>
-<label for="c16">Centro 016</label>
-<label for="c17">Centro 017</label>
-<label for="c18">Centro 018</label>
-<label for="c19">Centro 019</label>
-<label for="c20">Centro 020</label>
-<label for="c21">Centro 021</label>
-<label for="c22">Centro 022</label>
-<label for="c23">Centro 023</label>
-<label for="c24">Centro 024</label>
-<label for="c25">Centro 025</label>
-<label for="c26">Centro 026</label>
-<label for="c27">Centro 027</label>
-<label for="c28">Centro 028</label>
-<label for="c29">Centro 029</label>
-<label for="c30">Centro 030</label>
-<label for="c31">Centro 031</label>
-<label for="c32">Centro 032</label>
-<label for="c33">Centro 033</label>
-<label for="c34">Centro 034</label>
-<label for="c35">Centro 035</label>
-<label for="c36">Centro 036</label>
-<label for="c37">Centro 037</label>
-<label for="c38">Centro 038</label>
-<label for="c39">Centro 039</label>
-<label for="c40">Centro 040</label>
-<label for="c41">Centro 041</label>
-<label for="c42">Centro 042</label>
-<label for="c43">Centro 043</label>
-<label for="c44">Centro 044</label>
-<label for="c45">Centro 045</label>
-<label for="c46">Centro 046</label>
-<label for="c47">Centro 047</label>
-<label for="c48">Centro 048</label>
-<label for="c49">Centro 049</label>
-<label for="c50">Centro 050</label>
+    <div class="noreg"><span class="ts es" lang="es">Elige primero la comunidad autónoma para ver sus centros.</span><span class="ts it" lang="it">Scegli prima la comunità autonoma per vederne i centri.</span><span class="ts pt" lang="pt">Escolhe primeiro a comunidade autónoma para ver os seus centros.</span><span class="ts fr" lang="fr">Choisissez d’abord la communauté autonome pour voir ses centres.</span></div>
+    <div class="centros reg reg-1"><!-- Andalucía -->
+<label for="c4">Alcalá de Guadaíra</label>
+<label for="c7">Algeciras</label>
+<label for="c8">Alhaurín de la Torre</label>
+<label for="c11">Almería Ciudad Jardín</label>
+<label for="c12">Almería San Luis</label>
+<label for="c14">Arcos de La Frontera</label>
+<label for="c15">Armilla</label>
+<label for="c33">Bollullos Par del Condado</label>
+<label for="c36">Cádiz</label>
+<label for="c37">Camas</label>
+<label for="c42">Córdoba Arruzafilla</label>
+<label for="c43">Córdoba Avenida Barcelona</label>
+<label for="c48">Dos Hermanas</label>
+<label for="c49">Écija</label>
+<label for="c51">Estación de Cártama</label>
+<label for="c52">Estepona</label>
+<label for="c54">Fuengirola</label>
+<label for="c60">Granada Fígares</label>
+<label for="c61">Granada La Caleta</label>
+<label for="c65">Huelva</label>
+<label for="c67">Jaén Bulevar</label>
+<label for="c68">Jerez de La Frontera</label>
+<label for="c71">La Línea de La Concepción</label>
+<label for="c78">Lepe</label>
+<label for="c79">Linares</label>
+<label for="c82">Lora del Río</label>
+<label for="c83">Los Palacios y Villafranca</label>
+<label for="c84">Lucena</label>
+<label for="c104">Mairena del Aljarafe</label>
+<label for="c106">Málaga Carretera Cádiz</label>
+<label for="c107">Málaga Centro</label>
+<label for="c108">Málaga Teatinos</label>
+<label for="c113">Montequinto</label>
+<label for="c115">Motril</label>
+<label for="c131">Rincón de la Victoria</label>
+<label for="c133">Roquetas de Mar</label>
+<label for="c134">Rota</label>
+<label for="c140">San José de la Rinconada</label>
+<label for="c143">Sanlúcar de Barrameda</label>
+<label for="c151">Sevilla Centro San Eloy</label>
+<label for="c152">Sevilla Gran Plaza</label>
+<label for="c153">Sevilla Los Bermejales</label>
+<label for="c154">Sevilla Pino Montano</label>
+<label for="c155">Sevilla Triana</label>
+<label for="c156">Sevilla Viapol</label>
+<label for="c160">Torremolinos</label>
+<label for="c164">Úbeda</label>
+<label for="c165">Utrera</label>
+<label for="c174">Vélez-Málaga</label>
+    </div>
+    <div class="centros reg reg-2"><!-- Aragón -->
+<label for="c183">Zaragoza Actur</label>
+<label for="c184">Zaragoza Independencia</label>
+    </div>
+    <div class="centros reg reg-3"><!-- Asturias -->
+<label for="c19">Avilés</label>
+<label for="c58">Gijón</label>
+<label for="c121">Oviedo</label>
+    </div>
+    <div class="centros reg reg-4"><!-- Baleares -->
+<label for="c103">Mahón</label>
+<label for="c109">Manacor</label>
+<label for="c111">Marratxí</label>
+<label for="c122">Palma de Mallorca Bons Aires</label>
+<label for="c123">Palma de Mallorca Plaza España</label>
+    </div>
+    <div class="centros reg reg-5"><!-- Canarias -->
+<label for="c16">Arrecife</label>
+<label for="c56">Gáldar</label>
+<label for="c69">La Laguna - Centro</label>
+<label for="c70">La Laguna - La Cuesta</label>
+<label for="c72">La Orotava</label>
+<label for="c73">Las Palmas - Mesa y López</label>
+<label for="c74">Las Palmas - Schamann</label>
+<label for="c75">Las Palmas - Triana</label>
+<label for="c139">San Isidro</label>
+<label for="c147">Santa Cruz de Tenerife</label>
+<label for="c158">Telde</label>
+<label for="c173">Vecindario</label>
+    </div>
+    <div class="centros reg reg-6"><!-- Cantabria -->
+<label for="c148">Santander</label>
+    </div>
+    <div class="centros reg reg-7"><!-- Castilla y León -->
+<label for="c18">Ávila</label>
+<label for="c34">Burgos</label>
+<label for="c77">León</label>
+<label for="c128">Ponferrada</label>
+<label for="c137">Salamanca Garrido</label>
+<label for="c138">Salamanca Oeste</label>
+<label for="c150">Segovia</label>
+<label for="c171">Valladolid Covaresa</label>
+<label for="c172">Valladolid Platería</label>
+    </div>
+    <div class="centros reg reg-8"><!-- Castilla-La Mancha -->
+<label for="c3">Albacete</label>
+<label for="c20">Azuqueca de Henares</label>
+<label for="c63">Guadalajara</label>
+<label for="c159">Toledo</label>
+    </div>
+    <div class="centros reg reg-9"><!-- Cataluña -->
+<label for="c22">Badalona</label>
+<label for="c24">Barcelona Calle Mallorca</label>
+<label for="c25">Barcelona Calle Muntaner</label>
+<label for="c26">Barcelona Camp de l'Arpa</label>
+<label for="c27">Barcelona Sagrada Familia</label>
+<label for="c28">Barcelona Sant Martí</label>
+<label for="c29">Barcelona Sants</label>
+<label for="c30">Barcelona Vilapicina</label>
+<label for="c45">Cornellà de Llobregat</label>
+<label for="c59">Girona</label>
+<label for="c62">Granollers</label>
+<label for="c64">Hospitalet de Llobregat</label>
+<label for="c80">Lleida</label>
+<label for="c110">Manresa</label>
+<label for="c112">Mataró</label>
+<label for="c135">Sabadell</label>
+<label for="c144">Sant Boi de Llobregat</label>
+<label for="c145">Sant Cugat</label>
+<label for="c146">Santa Coloma de Gramenet</label>
+<label for="c157">Tarragona</label>
+<label for="c177">Viladecans</label>
+<label for="c179">Vilanova i la Geltrú</label>
+    </div>
+    <div class="centros reg reg-10"><!-- Comunidad Valenciana -->
+<label for="c6">Alcoy</label>
+<label for="c9">Alicante Centro</label>
+<label for="c10">Alicante San Juan</label>
+<label for="c31">Benidorm</label>
+<label for="c39">Castellón</label>
+<label for="c50">Elche Altabix</label>
+<label for="c57">Gandía</label>
+<label for="c136">Sagunto</label>
+<label for="c142">San Vicente del Raspeig</label>
+<label for="c161">Torrent</label>
+<label for="c166">Valencia Benimaclet</label>
+<label for="c167">Valencia La Petxina</label>
+<label for="c168">Valencia Mestalla</label>
+<label for="c169">Valencia Patraix</label>
+<label for="c170">Valencia Russafa</label>
+<label for="c180">Vila-Real</label>
+    </div>
+    <div class="centros reg reg-11"><!-- Extremadura -->
+<label for="c21">Badajoz</label>
+<label for="c35">Cáceres</label>
+<label for="c44">Coria</label>
+<label for="c47">Don Benito</label>
+<label for="c119">Navalmoral de la Mata</label>
+<label for="c127">Plasencia</label>
+<label for="c182">Zafra</label>
+    </div>
+    <div class="centros reg reg-12"><!-- Galicia -->
+<label for="c1">A Coruña Cuatro Caminos</label>
+<label for="c2">A Coruña Ventorrillo</label>
+<label for="c53">Ferrol</label>
+<label for="c85">Lugo</label>
+<label for="c120">Ourense</label>
+<label for="c129">Pontevedra</label>
+<label for="c149">Santiago de Compostela</label>
+<label for="c175">Vigo As Travesas</label>
+<label for="c176">Vigo Gran Vía</label>
+<label for="c178">Vilagarcía de Arousa</label>
+    </div>
+    <div class="centros reg reg-13"><!-- La Rioja -->
+<label for="c81">Logroño</label>
+    </div>
+    <div class="centros reg reg-14"><!-- Madrid -->
+<label for="c5">Alcobendas</label>
+<label for="c13">Aranjuez</label>
+<label for="c17">Arroyomolinos</label>
+<label for="c40">Collado Villalba</label>
+<label for="c41">Colmenar Viejo</label>
+<label for="c46">Coslada</label>
+<label for="c55">Fuenlabrada</label>
+<label for="c76">Leganés</label>
+<label for="c86">Madrid Atocha</label>
+<label for="c87">Madrid Barrio del Pilar</label>
+<label for="c88">Madrid Bravo Murillo</label>
+<label for="c89">Madrid Callao</label>
+<label for="c90">Madrid Carabanchel</label>
+<label for="c91">Madrid Castellana</label>
+<label for="c92">Madrid Chamartín</label>
+<label for="c93">Madrid Chamberí</label>
+<label for="c94">Madrid Chueca</label>
+<label for="c95">Madrid Ciudad Lineal</label>
+<label for="c96">Madrid Goya</label>
+<label for="c97">Madrid Hortaleza</label>
+<label for="c98">Madrid La Peseta</label>
+<label for="c99">Madrid Puerta de Toledo</label>
+<label for="c100">Madrid Retiro</label>
+<label for="c101">Madrid Vallecas</label>
+<label for="c102">Madrid Vicálvaro</label>
+<label for="c105">Majadahonda</label>
+<label for="c114">Móstoles</label>
+<label for="c118">Navalcarnero</label>
+<label for="c125">Paracuellos</label>
+<label for="c126">Parla</label>
+<label for="c130">Pozuelo de Alarcón</label>
+<label for="c132">Rivas-Vaciamadrid</label>
+<label for="c162">Tres Cantos</label>
+    </div>
+    <div class="centros reg reg-15"><!-- Murcia -->
+<label for="c38">Cartagena</label>
+<label for="c116">Murcia Centro</label>
+<label for="c117">Murcia El Carmen</label>
+    </div>
+    <div class="centros reg reg-16"><!-- Navarra -->
+<label for="c124">Pamplona</label>
+<label for="c163">Tudela</label>
+    </div>
+    <div class="centros reg reg-17"><!-- País Vasco -->
+<label for="c23">Barakaldo</label>
+<label for="c32">Bilbao Indautxu</label>
+<label for="c66">Irún</label>
+<label for="c141">San Sebastián</label>
+<label for="c181">Vitoria</label>
     </div>
   </section>
 
-  <p class="t es" lang="es">En cumplimiento del Reglamento (UE) 2016/679 (RGPD) y de la normativa aplicable, te informamos de cómo tratamos tus datos personales. [SUSTITUIR POR VUESTRO TEXTO]</p><p class="t it" lang="it">Ai sensi del Regolamento (UE) 2016/679 (GDPR) e della normativa applicabile, ti informiamo su come trattiamo i tuoi dati personali. [SOSTITUIRE CON IL VOSTRO TESTO]</p><p class="t pt" lang="pt">Em cumprimento do Regulamento (UE) 2016/679 (RGPD) e da legislação aplicável, informamos como tratamos os teus dados pessoais. [SUBSTITUIR PELO VOSSO TEXTO]</p><p class="t fr" lang="fr">Conformément au Règlement (UE) 2016/679 (RGPD) et à la réglementation applicable, nous vous informons de la manière dont nous traitons vos données personnelles. [REMPLACER PAR VOTRE TEXTE]</p>
-
   <section class="card resp">
     <h2><span class="ts es" lang="es">Responsable del tratamiento</span><span class="ts it" lang="it">Titolare del trattamento</span><span class="ts pt" lang="pt">Responsável pelo tratamento</span><span class="ts fr" lang="fr">Responsable du traitement</span></h2>
+    <p class="nomc"><strong class="nom n1">A Coruña Cuatro Caminos</strong><strong class="nom n2">A Coruña Ventorrillo</strong><strong class="nom n3">Albacete</strong><strong class="nom n4">Alcalá de Guadaíra</strong><strong class="nom n5">Alcobendas</strong><strong class="nom n6">Alcoy</strong><strong class="nom n7">Algeciras</strong><strong class="nom n8">Alhaurín de la Torre</strong><strong class="nom n9">Alicante Centro</strong><strong class="nom n10">Alicante San Juan</strong><strong class="nom n11">Almería Ciudad Jardín</strong><strong class="nom n12">Almería San Luis</strong><strong class="nom n13">Aranjuez</strong><strong class="nom n14">Arcos de La Frontera</strong><strong class="nom n15">Armilla</strong><strong class="nom n16">Arrecife</strong><strong class="nom n17">Arroyomolinos</strong><strong class="nom n18">Ávila</strong><strong class="nom n19">Avilés</strong><strong class="nom n20">Azuqueca de Henares</strong><strong class="nom n21">Badajoz</strong><strong class="nom n22">Badalona</strong><strong class="nom n23">Barakaldo</strong><strong class="nom n24">Barcelona Calle Mallorca</strong><strong class="nom n25">Barcelona Calle Muntaner</strong><strong class="nom n26">Barcelona Camp de l'Arpa</strong><strong class="nom n27">Barcelona Sagrada Familia</strong><strong class="nom n28">Barcelona Sant Martí</strong><strong class="nom n29">Barcelona Sants</strong><strong class="nom n30">Barcelona Vilapicina</strong><strong class="nom n31">Benidorm</strong><strong class="nom n32">Bilbao Indautxu</strong><strong class="nom n33">Bollullos Par del Condado</strong><strong class="nom n34">Burgos</strong><strong class="nom n35">Cáceres</strong><strong class="nom n36">Cádiz</strong><strong class="nom n37">Camas</strong><strong class="nom n38">Cartagena</strong><strong class="nom n39">Castellón</strong><strong class="nom n40">Collado Villalba</strong><strong class="nom n41">Colmenar Viejo</strong><strong class="nom n42">Córdoba Arruzafilla</strong><strong class="nom n43">Córdoba Avenida Barcelona</strong><strong class="nom n44">Coria</strong><strong class="nom n45">Cornellà de Llobregat</strong><strong class="nom n46">Coslada</strong><strong class="nom n47">Don Benito</strong><strong class="nom n48">Dos Hermanas</strong><strong class="nom n49">Écija</strong><strong class="nom n50">Elche Altabix</strong><strong class="nom n51">Estación de Cártama</strong><strong class="nom n52">Estepona</strong><strong class="nom n53">Ferrol</strong><strong class="nom n54">Fuengirola</strong><strong class="nom n55">Fuenlabrada</strong><strong class="nom n56">Gáldar</strong><strong class="nom n57">Gandía</strong><strong class="nom n58">Gijón</strong><strong class="nom n59">Girona</strong><strong class="nom n60">Granada Fígares</strong><strong class="nom n61">Granada La Caleta</strong><strong class="nom n62">Granollers</strong><strong class="nom n63">Guadalajara</strong><strong class="nom n64">Hospitalet de Llobregat</strong><strong class="nom n65">Huelva</strong><strong class="nom n66">Irún</strong><strong class="nom n67">Jaén Bulevar</strong><strong class="nom n68">Jerez de La Frontera</strong><strong class="nom n69">La Laguna - Centro</strong><strong class="nom n70">La Laguna - La Cuesta</strong><strong class="nom n71">La Línea de La Concepción</strong><strong class="nom n72">La Orotava</strong><strong class="nom n73">Las Palmas - Mesa y López</strong><strong class="nom n74">Las Palmas - Schamann</strong><strong class="nom n75">Las Palmas - Triana</strong><strong class="nom n76">Leganés</strong><strong class="nom n77">León</strong><strong class="nom n78">Lepe</strong><strong class="nom n79">Linares</strong><strong class="nom n80">Lleida</strong><strong class="nom n81">Logroño</strong><strong class="nom n82">Lora del Río</strong><strong class="nom n83">Los Palacios y Villafranca</strong><strong class="nom n84">Lucena</strong><strong class="nom n85">Lugo</strong><strong class="nom n86">Madrid Atocha</strong><strong class="nom n87">Madrid Barrio del Pilar</strong><strong class="nom n88">Madrid Bravo Murillo</strong><strong class="nom n89">Madrid Callao</strong><strong class="nom n90">Madrid Carabanchel</strong><strong class="nom n91">Madrid Castellana</strong><strong class="nom n92">Madrid Chamartín</strong><strong class="nom n93">Madrid Chamberí</strong><strong class="nom n94">Madrid Chueca</strong><strong class="nom n95">Madrid Ciudad Lineal</strong><strong class="nom n96">Madrid Goya</strong><strong class="nom n97">Madrid Hortaleza</strong><strong class="nom n98">Madrid La Peseta</strong><strong class="nom n99">Madrid Puerta de Toledo</strong><strong class="nom n100">Madrid Retiro</strong><strong class="nom n101">Madrid Vallecas</strong><strong class="nom n102">Madrid Vicálvaro</strong><strong class="nom n103">Mahón</strong><strong class="nom n104">Mairena del Aljarafe</strong><strong class="nom n105">Majadahonda</strong><strong class="nom n106">Málaga Carretera Cádiz</strong><strong class="nom n107">Málaga Centro</strong><strong class="nom n108">Málaga Teatinos</strong><strong class="nom n109">Manacor</strong><strong class="nom n110">Manresa</strong><strong class="nom n111">Marratxí</strong><strong class="nom n112">Mataró</strong><strong class="nom n113">Montequinto</strong><strong class="nom n114">Móstoles</strong><strong class="nom n115">Motril</strong><strong class="nom n116">Murcia Centro</strong><strong class="nom n117">Murcia El Carmen</strong><strong class="nom n118">Navalcarnero</strong><strong class="nom n119">Navalmoral de la Mata</strong><strong class="nom n120">Ourense</strong><strong class="nom n121">Oviedo</strong><strong class="nom n122">Palma de Mallorca Bons Aires</strong><strong class="nom n123">Palma de Mallorca Plaza España</strong><strong class="nom n124">Pamplona</strong><strong class="nom n125">Paracuellos</strong><strong class="nom n126">Parla</strong><strong class="nom n127">Plasencia</strong><strong class="nom n128">Ponferrada</strong><strong class="nom n129">Pontevedra</strong><strong class="nom n130">Pozuelo de Alarcón</strong><strong class="nom n131">Rincón de la Victoria</strong><strong class="nom n132">Rivas-Vaciamadrid</strong><strong class="nom n133">Roquetas de Mar</strong><strong class="nom n134">Rota</strong><strong class="nom n135">Sabadell</strong><strong class="nom n136">Sagunto</strong><strong class="nom n137">Salamanca Garrido</strong><strong class="nom n138">Salamanca Oeste</strong><strong class="nom n139">San Isidro</strong><strong class="nom n140">San José de la Rinconada</strong><strong class="nom n141">San Sebastián</strong><strong class="nom n142">San Vicente del Raspeig</strong><strong class="nom n143">Sanlúcar de Barrameda</strong><strong class="nom n144">Sant Boi de Llobregat</strong><strong class="nom n145">Sant Cugat</strong><strong class="nom n146">Santa Coloma de Gramenet</strong><strong class="nom n147">Santa Cruz de Tenerife</strong><strong class="nom n148">Santander</strong><strong class="nom n149">Santiago de Compostela</strong><strong class="nom n150">Segovia</strong><strong class="nom n151">Sevilla Centro San Eloy</strong><strong class="nom n152">Sevilla Gran Plaza</strong><strong class="nom n153">Sevilla Los Bermejales</strong><strong class="nom n154">Sevilla Pino Montano</strong><strong class="nom n155">Sevilla Triana</strong><strong class="nom n156">Sevilla Viapol</strong><strong class="nom n157">Tarragona</strong><strong class="nom n158">Telde</strong><strong class="nom n159">Toledo</strong><strong class="nom n160">Torremolinos</strong><strong class="nom n161">Torrent</strong><strong class="nom n162">Tres Cantos</strong><strong class="nom n163">Tudela</strong><strong class="nom n164">Úbeda</strong><strong class="nom n165">Utrera</strong><strong class="nom n166">Valencia Benimaclet</strong><strong class="nom n167">Valencia La Petxina</strong><strong class="nom n168">Valencia Mestalla</strong><strong class="nom n169">Valencia Patraix</strong><strong class="nom n170">Valencia Russafa</strong><strong class="nom n171">Valladolid Covaresa</strong><strong class="nom n172">Valladolid Platería</strong><strong class="nom n173">Vecindario</strong><strong class="nom n174">Vélez-Málaga</strong><strong class="nom n175">Vigo As Travesas</strong><strong class="nom n176">Vigo Gran Vía</strong><strong class="nom n177">Viladecans</strong><strong class="nom n178">Vilagarcía de Arousa</strong><strong class="nom n179">Vilanova i la Geltrú</strong><strong class="nom n180">Vila-Real</strong><strong class="nom n181">Vitoria</strong><strong class="nom n182">Zafra</strong><strong class="nom n183">Zaragoza Actur</strong><strong class="nom n184">Zaragoza Independencia</strong></p>
     <div class="nosel"><p class="t es" lang="es">Selecciona tu centro para ver qué sociedad es responsable del tratamiento de tus datos.</p><p class="t it" lang="it">Seleziona il tuo centro per vedere quale società è titolare del trattamento dei tuoi dati.</p><p class="t pt" lang="pt">Seleciona o teu centro para ver qual a sociedade responsável pelo tratamento dos teus dados.</p><p class="t fr" lang="fr">Sélectionnez votre centre pour voir quelle société est responsable du traitement de vos données.</p></div>
-<dl class="soc soc-1">
-  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 1, S.L.]</dd>
-  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000001]</dd>
-  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 1, 28000 Madrid, España]</dd>
-  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo1@ejemplo.com]</dd>
-</dl>
-<dl class="soc soc-2">
-  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 2, S.L.]</dd>
-  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000002]</dd>
-  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 2, 28000 Madrid, España]</dd>
-  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo2@ejemplo.com]</dd>
-</dl>
-<dl class="soc soc-3">
-  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 3, S.L.]</dd>
-  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000003]</dd>
-  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 3, 28000 Madrid, España]</dd>
-  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo3@ejemplo.com]</dd>
-</dl>
-<dl class="soc soc-4">
-  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 4, S.L.]</dd>
-  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000004]</dd>
-  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 4, 28000 Madrid, España]</dd>
-  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo4@ejemplo.com]</dd>
-</dl>
-<dl class="soc soc-5">
-  <dt><span class="ts es" lang="es">Razón social</span><span class="ts it" lang="it">Ragione sociale</span><span class="ts pt" lang="pt">Denominação social</span><span class="ts fr" lang="fr">Raison sociale</span></dt><dd>[Sociedad 5, S.L.]</dd>
-  <dt><span class="ts es" lang="es">NIF</span><span class="ts it" lang="it">Codice fiscale</span><span class="ts pt" lang="pt">NIF</span><span class="ts fr" lang="fr">N° d'identification fiscale</span></dt><dd>[B00000005]</dd>
-  <dt><span class="ts es" lang="es">Domicilio</span><span class="ts it" lang="it">Sede</span><span class="ts pt" lang="pt">Morada</span><span class="ts fr" lang="fr">Adresse</span></dt><dd>[Calle Ejemplo 5, 28000 Madrid, España]</dd>
-  <dt><span class="ts es" lang="es">Contacto DPD</span><span class="ts it" lang="it">Contatto DPO</span><span class="ts pt" lang="pt">Contacto EPD</span><span class="ts fr" lang="fr">Contact DPO</span></dt><dd>[dpo5@ejemplo.com]</dd>
-</dl>
+<!-- Sociedad 1: LÁSERUM ZONA NOROESTE S.L. -->
+<div class="soc soc-1">
+<div class="t es" lang="es">
+  <p><strong>LÁSERUM ZONA NOROESTE S.L.</strong> es el responsable del tratamiento de los datos personales que nos ha facilitado y le informa de que estos datos se tratarán de conformidad con lo dispuesto en el Reglamento (UE) 2016/679, de 27 de abril (RGPD), y la Ley Orgánica 3/2018, de 5 de diciembre (LOPDGDD), por lo que se le facilita la siguiente información del tratamiento:</p>
+  <dl>
+    <dt>Responsable:</dt><dd>LÁSERUM ZONA NOROESTE S.L.</dd>
+    <dt>Finalidad:</dt><dd>Gestión de candidatos a empleados</dd>
+    <dt>Legitimación:</dt><dd>Consentimiento del interesado.</dd>
+    <dt>Destinatarios:</dt><dd>Están previstas cesiones de datos a las empresas del grupo para la misma finalidad o por obligación legal.</dd>
+    <dt>Derechos:</dt><dd>Tiene derecho a acceder, rectificar y suprimir los datos, así como otros derechos, indicados en la información adicional, que puede ejercer dirigiéndose a CALLE BALBINO MARRÓN, 3 - PLT 4, 41018 (SEVILLA). E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> o bien comunicándose con el DPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Procedencia:</dt><dd>El propio interesado.</dd>
+    <dt>Información adicional:</dt><dd>Puede consultar información adicional y detallada sobre Protección de Datos en <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t it" lang="it">
+  <p><strong>LÁSERUM ZONA NOROESTE S.L.</strong> è il titolare del trattamento dei dati personali che ci ha fornito e la informa che tali dati saranno trattati in conformità al Regolamento (UE) 2016/679, del 27 aprile (GDPR), e alla Legge Organica spagnola 3/2018, del 5 dicembre (LOPDGDD); le forniamo pertanto le seguenti informazioni sul trattamento:</p>
+  <dl>
+    <dt>Titolare:</dt><dd>LÁSERUM ZONA NOROESTE S.L.</dd>
+    <dt>Finalità:</dt><dd>Gestione dei candidati a posizioni lavorative</dd>
+    <dt>Base giuridica:</dt><dd>Consenso dell'interessato.</dd>
+    <dt>Destinatari:</dt><dd>Sono previste comunicazioni di dati alle società del gruppo per la stessa finalità o per obbligo di legge.</dd>
+    <dt>Diritti:</dt><dd>Ha il diritto di accedere ai dati, rettificarli e cancellarli, nonché altri diritti indicati nelle informazioni aggiuntive, che può esercitare rivolgendosi a CALLE BALBINO MARRÓN, 3 - PLT 4, 41018 (SEVILLA). E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> oppure contattando il DPO: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine dei dati:</dt><dd>L'interessato stesso.</dd>
+    <dt>Informazioni aggiuntive:</dt><dd>Può consultare informazioni aggiuntive e dettagliate sulla protezione dei dati su <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t pt" lang="pt">
+  <p><strong>LÁSERUM ZONA NOROESTE S.L.</strong> é o responsável pelo tratamento dos dados pessoais que nos facultou e informa que estes dados serão tratados em conformidade com o disposto no Regulamento (UE) 2016/679, de 27 de abril (RGPD), e na Lei Orgânica espanhola 3/2018, de 5 de dezembro (LOPDGDD), pelo que lhe é facultada a seguinte informação sobre o tratamento:</p>
+  <dl>
+    <dt>Responsável:</dt><dd>LÁSERUM ZONA NOROESTE S.L.</dd>
+    <dt>Finalidade:</dt><dd>Gestão de candidatos a emprego</dd>
+    <dt>Fundamento jurídico:</dt><dd>Consentimento do titular dos dados.</dd>
+    <dt>Destinatários:</dt><dd>Estão previstas comunicações de dados às empresas do grupo para a mesma finalidade ou por obrigação legal.</dd>
+    <dt>Direitos:</dt><dd>Tem direito a aceder, retificar e apagar os dados, bem como outros direitos, indicados na informação adicional, que pode exercer dirigindo-se a CALLE BALBINO MARRÓN, 3 - PLT 4, 41018 (SEVILLA). E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou contactando o EPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origem dos dados:</dt><dd>O próprio titular dos dados.</dd>
+    <dt>Informação adicional:</dt><dd>Pode consultar informação adicional e detalhada sobre Proteção de Dados em <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t fr" lang="fr">
+  <p><strong>LÁSERUM ZONA NOROESTE S.L.</strong> est le responsable du traitement des données personnelles que vous nous avez fournies et vous informe que ces données seront traitées conformément au Règlement (UE) 2016/679 du 27 avril (RGPD) et à la Loi organique espagnole 3/2018 du 5 décembre (LOPDGDD) ; les informations suivantes sur le traitement vous sont donc communiquées :</p>
+  <dl>
+    <dt>Responsable:</dt><dd>LÁSERUM ZONA NOROESTE S.L.</dd>
+    <dt>Finalité:</dt><dd>Gestion des candidats à un emploi</dd>
+    <dt>Base juridique:</dt><dd>Consentement de la personne concernée.</dd>
+    <dt>Destinataires:</dt><dd>Des communications de données aux sociétés du groupe sont prévues pour la même finalité ou en vertu d’une obligation légale.</dd>
+    <dt>Droits:</dt><dd>Vous avez le droit d’accéder aux données, de les rectifier et de les effacer, ainsi que d’autres droits indiqués dans les informations complémentaires, que vous pouvez exercer en vous adressant à CALLE BALBINO MARRÓN, 3 - PLT 4, 41018 (SEVILLA). E-mail : <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou en contactant le DPO : <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine des données:</dt><dd>La personne concernée elle-même.</dd>
+    <dt>Informations complémentaires:</dt><dd>Vous pouvez consulter des informations complémentaires et détaillées sur la protection des données sur <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+</div>
+<!-- Sociedad 2: LÁSERUM ANDALUCÍA OCCIDENTAL S.L. -->
+<div class="soc soc-2">
+<div class="t es" lang="es">
+  <p><strong>LÁSERUM ANDALUCÍA OCCIDENTAL S.L.</strong>, es el responsable del tratamiento de los datos personales que nos ha facilitado y le informa de que estos datos se tratarán de conformidad con lo dispuesto en el Reglamento (UE) 2016/679, de 27 de abril (RGPD), y la Ley Orgánica 3/2018, de 5 de diciembre (LOPDGDD), por lo que se le facilita la siguiente información del tratamiento:</p>
+  <dl>
+    <dt>Responsable:</dt><dd>LÁSERUM ANDALUCÍA OCCIDENTAL S.L.</dd>
+    <dt>Finalidad:</dt><dd>Gestión de candidatos a empleados</dd>
+    <dt>Legitimación:</dt><dd>Consentimiento del interesado.</dd>
+    <dt>Destinatarios:</dt><dd>Están previstas cesiones de datos a las empresas del grupo para la misma finalidad o por obligación legal.</dd>
+    <dt>Derechos:</dt><dd>Tiene derecho a acceder, rectificar y suprimir los datos, así como otros derechos, indicados en la información adicional, que puede ejercer dirigiéndose a C/ BALBINO MARRÓN, 3, 4º PLANTA – CP 41018 - SEVILLA - ESPAÑA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> o bien comunicándose con el DPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Procedencia:</dt><dd>El propio interesado.</dd>
+    <dt>Información adicional:</dt><dd>Puede consultar información adicional y detallada sobre Protección de Datos en <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t it" lang="it">
+  <p><strong>LÁSERUM ANDALUCÍA OCCIDENTAL S.L.</strong> è il titolare del trattamento dei dati personali che ci ha fornito e la informa che tali dati saranno trattati in conformità al Regolamento (UE) 2016/679, del 27 aprile (GDPR), e alla Legge Organica spagnola 3/2018, del 5 dicembre (LOPDGDD); le forniamo pertanto le seguenti informazioni sul trattamento:</p>
+  <dl>
+    <dt>Titolare:</dt><dd>LÁSERUM ANDALUCÍA OCCIDENTAL S.L.</dd>
+    <dt>Finalità:</dt><dd>Gestione dei candidati a posizioni lavorative</dd>
+    <dt>Base giuridica:</dt><dd>Consenso dell'interessato.</dd>
+    <dt>Destinatari:</dt><dd>Sono previste comunicazioni di dati alle società del gruppo per la stessa finalità o per obbligo di legge.</dd>
+    <dt>Diritti:</dt><dd>Ha il diritto di accedere ai dati, rettificarli e cancellarli, nonché altri diritti indicati nelle informazioni aggiuntive, che può esercitare rivolgendosi a C/ BALBINO MARRÓN, 3, 4º PLANTA – CP 41018 - SEVILLA - ESPAÑA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> oppure contattando il DPO: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine dei dati:</dt><dd>L'interessato stesso.</dd>
+    <dt>Informazioni aggiuntive:</dt><dd>Può consultare informazioni aggiuntive e dettagliate sulla protezione dei dati su <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t pt" lang="pt">
+  <p><strong>LÁSERUM ANDALUCÍA OCCIDENTAL S.L.</strong> é o responsável pelo tratamento dos dados pessoais que nos facultou e informa que estes dados serão tratados em conformidade com o disposto no Regulamento (UE) 2016/679, de 27 de abril (RGPD), e na Lei Orgânica espanhola 3/2018, de 5 de dezembro (LOPDGDD), pelo que lhe é facultada a seguinte informação sobre o tratamento:</p>
+  <dl>
+    <dt>Responsável:</dt><dd>LÁSERUM ANDALUCÍA OCCIDENTAL S.L.</dd>
+    <dt>Finalidade:</dt><dd>Gestão de candidatos a emprego</dd>
+    <dt>Fundamento jurídico:</dt><dd>Consentimento do titular dos dados.</dd>
+    <dt>Destinatários:</dt><dd>Estão previstas comunicações de dados às empresas do grupo para a mesma finalidade ou por obrigação legal.</dd>
+    <dt>Direitos:</dt><dd>Tem direito a aceder, retificar e apagar os dados, bem como outros direitos, indicados na informação adicional, que pode exercer dirigindo-se a C/ BALBINO MARRÓN, 3, 4º PLANTA – CP 41018 - SEVILLA - ESPAÑA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou contactando o EPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origem dos dados:</dt><dd>O próprio titular dos dados.</dd>
+    <dt>Informação adicional:</dt><dd>Pode consultar informação adicional e detalhada sobre Proteção de Dados em <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t fr" lang="fr">
+  <p><strong>LÁSERUM ANDALUCÍA OCCIDENTAL S.L.</strong> est le responsable du traitement des données personnelles que vous nous avez fournies et vous informe que ces données seront traitées conformément au Règlement (UE) 2016/679 du 27 avril (RGPD) et à la Loi organique espagnole 3/2018 du 5 décembre (LOPDGDD) ; les informations suivantes sur le traitement vous sont donc communiquées :</p>
+  <dl>
+    <dt>Responsable:</dt><dd>LÁSERUM ANDALUCÍA OCCIDENTAL S.L.</dd>
+    <dt>Finalité:</dt><dd>Gestion des candidats à un emploi</dd>
+    <dt>Base juridique:</dt><dd>Consentement de la personne concernée.</dd>
+    <dt>Destinataires:</dt><dd>Des communications de données aux sociétés du groupe sont prévues pour la même finalité ou en vertu d’une obligation légale.</dd>
+    <dt>Droits:</dt><dd>Vous avez le droit d’accéder aux données, de les rectifier et de les effacer, ainsi que d’autres droits indiqués dans les informations complémentaires, que vous pouvez exercer en vous adressant à C/ BALBINO MARRÓN, 3, 4º PLANTA – CP 41018 - SEVILLA - ESPAÑA. E-mail : <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou en contactant le DPO : <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine des données:</dt><dd>La personne concernée elle-même.</dd>
+    <dt>Informations complémentaires:</dt><dd>Vous pouvez consulter des informations complémentaires et détaillées sur la protection des données sur <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+</div>
+<!-- Sociedad 3: LÁSERUM MADRID SUR S.L. -->
+<div class="soc soc-3">
+<div class="t es" lang="es">
+  <p><strong>LÁSERUM MADRID SUR S.L.</strong>, es el responsable del tratamiento de los datos personales que nos ha facilitado y le informa de que estos datos se tratarán de conformidad con lo dispuesto en el Reglamento (UE) 2016/679, de 27 de abril (RGPD), y la Ley Orgánica 3/2018, de 5 de diciembre (LOPDGDD), por lo que se le facilita la siguiente información del tratamiento:</p>
+  <dl>
+    <dt>Responsable:</dt><dd>LÁSERUM MADRID SUR S.L.</dd>
+    <dt>Finalidad:</dt><dd>Gestión de candidatos a empleados</dd>
+    <dt>Legitimación:</dt><dd>Consentimiento del interesado.</dd>
+    <dt>Destinatarios:</dt><dd>Están previstas cesiones de datos a las empresas del grupo para la misma finalidad o por obligación legal.</dd>
+    <dt>Derechos:</dt><dd>Tiene derecho a acceder, rectificar y suprimir los datos, así como otros derechos, indicados en la información adicional, que puede ejercer dirigiéndose a C/BALBINO MARRÓN, 3, 4º PLANTA – CP 41018 – SEVILLA - ESPAÑA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> o bien comunicándose con el DPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Procedencia:</dt><dd>El propio interesado.</dd>
+    <dt>Información adicional:</dt><dd>Puede consultar información adicional y detallada sobre Protección de Datos en <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t it" lang="it">
+  <p><strong>LÁSERUM MADRID SUR S.L.</strong> è il titolare del trattamento dei dati personali che ci ha fornito e la informa che tali dati saranno trattati in conformità al Regolamento (UE) 2016/679, del 27 aprile (GDPR), e alla Legge Organica spagnola 3/2018, del 5 dicembre (LOPDGDD); le forniamo pertanto le seguenti informazioni sul trattamento:</p>
+  <dl>
+    <dt>Titolare:</dt><dd>LÁSERUM MADRID SUR S.L.</dd>
+    <dt>Finalità:</dt><dd>Gestione dei candidati a posizioni lavorative</dd>
+    <dt>Base giuridica:</dt><dd>Consenso dell'interessato.</dd>
+    <dt>Destinatari:</dt><dd>Sono previste comunicazioni di dati alle società del gruppo per la stessa finalità o per obbligo di legge.</dd>
+    <dt>Diritti:</dt><dd>Ha il diritto di accedere ai dati, rettificarli e cancellarli, nonché altri diritti indicati nelle informazioni aggiuntive, che può esercitare rivolgendosi a C/BALBINO MARRÓN, 3, 4º PLANTA – CP 41018 – SEVILLA - ESPAÑA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> oppure contattando il DPO: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine dei dati:</dt><dd>L'interessato stesso.</dd>
+    <dt>Informazioni aggiuntive:</dt><dd>Può consultare informazioni aggiuntive e dettagliate sulla protezione dei dati su <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t pt" lang="pt">
+  <p><strong>LÁSERUM MADRID SUR S.L.</strong> é o responsável pelo tratamento dos dados pessoais que nos facultou e informa que estes dados serão tratados em conformidade com o disposto no Regulamento (UE) 2016/679, de 27 de abril (RGPD), e na Lei Orgânica espanhola 3/2018, de 5 de dezembro (LOPDGDD), pelo que lhe é facultada a seguinte informação sobre o tratamento:</p>
+  <dl>
+    <dt>Responsável:</dt><dd>LÁSERUM MADRID SUR S.L.</dd>
+    <dt>Finalidade:</dt><dd>Gestão de candidatos a emprego</dd>
+    <dt>Fundamento jurídico:</dt><dd>Consentimento do titular dos dados.</dd>
+    <dt>Destinatários:</dt><dd>Estão previstas comunicações de dados às empresas do grupo para a mesma finalidade ou por obrigação legal.</dd>
+    <dt>Direitos:</dt><dd>Tem direito a aceder, retificar e apagar os dados, bem como outros direitos, indicados na informação adicional, que pode exercer dirigindo-se a C/BALBINO MARRÓN, 3, 4º PLANTA – CP 41018 – SEVILLA - ESPAÑA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou contactando o EPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origem dos dados:</dt><dd>O próprio titular dos dados.</dd>
+    <dt>Informação adicional:</dt><dd>Pode consultar informação adicional e detalhada sobre Proteção de Dados em <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t fr" lang="fr">
+  <p><strong>LÁSERUM MADRID SUR S.L.</strong> est le responsable du traitement des données personnelles que vous nous avez fournies et vous informe que ces données seront traitées conformément au Règlement (UE) 2016/679 du 27 avril (RGPD) et à la Loi organique espagnole 3/2018 du 5 décembre (LOPDGDD) ; les informations suivantes sur le traitement vous sont donc communiquées :</p>
+  <dl>
+    <dt>Responsable:</dt><dd>LÁSERUM MADRID SUR S.L.</dd>
+    <dt>Finalité:</dt><dd>Gestion des candidats à un emploi</dd>
+    <dt>Base juridique:</dt><dd>Consentement de la personne concernée.</dd>
+    <dt>Destinataires:</dt><dd>Des communications de données aux sociétés du groupe sont prévues pour la même finalité ou en vertu d’une obligation légale.</dd>
+    <dt>Droits:</dt><dd>Vous avez le droit d’accéder aux données, de les rectifier et de les effacer, ainsi que d’autres droits indiqués dans les informations complémentaires, que vous pouvez exercer en vous adressant à C/BALBINO MARRÓN, 3, 4º PLANTA – CP 41018 – SEVILLA - ESPAÑA. E-mail : <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou en contactant le DPO : <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine des données:</dt><dd>La personne concernée elle-même.</dd>
+    <dt>Informations complémentaires:</dt><dd>Vous pouvez consulter des informations complémentaires et détaillées sur la protection des données sur <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+</div>
+<!-- Sociedad 4: CENTRAL GRUPO LÁSERUM, S.L.U. -->
+<div class="soc soc-4">
+<div class="t es" lang="es">
+  <p><strong>CENTRAL GRUPO LÁSERUM, S.L.U.</strong> es el responsable del tratamiento de los datos personales que nos ha facilitado y le informa de que estos datos se tratarán de conformidad con lo dispuesto en el Reglamento (UE) 2016/679, de 27 de abril (RGPD), y la Ley Orgánica 3/2018, de 5 de diciembre (LOPDGDD), por lo que se le facilita la siguiente información del tratamiento:</p>
+  <dl>
+    <dt>Responsable:</dt><dd>CENTRAL GRUPO LÁSERUM, S.L.U.</dd>
+    <dt>Finalidad:</dt><dd>Gestión de candidatos a empleados</dd>
+    <dt>Legitimación:</dt><dd>Consentimiento del interesado.</dd>
+    <dt>Destinatarios:</dt><dd>Están previstas cesiones de datos a las empresas del grupo para la misma finalidad o por obligación legal.</dd>
+    <dt>Derechos:</dt><dd>Tiene derecho a acceder, rectificar y suprimir los datos, así como otros derechos, indicados en la información adicional, que puede ejercer dirigiéndose a C/ BALBINO MARRÓN, 3 PLANTA 4 - 41018 SEVILLA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> o bien comunicándose con el DPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Procedencia:</dt><dd>El propio interesado.</dd>
+    <dt>Información adicional:</dt><dd>Puede consultar información adicional y detallada sobre Protección de Datos en <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t it" lang="it">
+  <p><strong>CENTRAL GRUPO LÁSERUM, S.L.U.</strong> è il titolare del trattamento dei dati personali che ci ha fornito e la informa che tali dati saranno trattati in conformità al Regolamento (UE) 2016/679, del 27 aprile (GDPR), e alla Legge Organica spagnola 3/2018, del 5 dicembre (LOPDGDD); le forniamo pertanto le seguenti informazioni sul trattamento:</p>
+  <dl>
+    <dt>Titolare:</dt><dd>CENTRAL GRUPO LÁSERUM, S.L.U.</dd>
+    <dt>Finalità:</dt><dd>Gestione dei candidati a posizioni lavorative</dd>
+    <dt>Base giuridica:</dt><dd>Consenso dell'interessato.</dd>
+    <dt>Destinatari:</dt><dd>Sono previste comunicazioni di dati alle società del gruppo per la stessa finalità o per obbligo di legge.</dd>
+    <dt>Diritti:</dt><dd>Ha il diritto di accedere ai dati, rettificarli e cancellarli, nonché altri diritti indicati nelle informazioni aggiuntive, che può esercitare rivolgendosi a C/ BALBINO MARRÓN, 3 PLANTA 4 - 41018 SEVILLA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> oppure contattando il DPO: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine dei dati:</dt><dd>L'interessato stesso.</dd>
+    <dt>Informazioni aggiuntive:</dt><dd>Può consultare informazioni aggiuntive e dettagliate sulla protezione dei dati su <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t pt" lang="pt">
+  <p><strong>CENTRAL GRUPO LÁSERUM, S.L.U.</strong> é o responsável pelo tratamento dos dados pessoais que nos facultou e informa que estes dados serão tratados em conformidade com o disposto no Regulamento (UE) 2016/679, de 27 de abril (RGPD), e na Lei Orgânica espanhola 3/2018, de 5 de dezembro (LOPDGDD), pelo que lhe é facultada a seguinte informação sobre o tratamento:</p>
+  <dl>
+    <dt>Responsável:</dt><dd>CENTRAL GRUPO LÁSERUM, S.L.U.</dd>
+    <dt>Finalidade:</dt><dd>Gestão de candidatos a emprego</dd>
+    <dt>Fundamento jurídico:</dt><dd>Consentimento do titular dos dados.</dd>
+    <dt>Destinatários:</dt><dd>Estão previstas comunicações de dados às empresas do grupo para a mesma finalidade ou por obrigação legal.</dd>
+    <dt>Direitos:</dt><dd>Tem direito a aceder, retificar e apagar os dados, bem como outros direitos, indicados na informação adicional, que pode exercer dirigindo-se a C/ BALBINO MARRÓN, 3 PLANTA 4 - 41018 SEVILLA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou contactando o EPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origem dos dados:</dt><dd>O próprio titular dos dados.</dd>
+    <dt>Informação adicional:</dt><dd>Pode consultar informação adicional e detalhada sobre Proteção de Dados em <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t fr" lang="fr">
+  <p><strong>CENTRAL GRUPO LÁSERUM, S.L.U.</strong> est le responsable du traitement des données personnelles que vous nous avez fournies et vous informe que ces données seront traitées conformément au Règlement (UE) 2016/679 du 27 avril (RGPD) et à la Loi organique espagnole 3/2018 du 5 décembre (LOPDGDD) ; les informations suivantes sur le traitement vous sont donc communiquées :</p>
+  <dl>
+    <dt>Responsable:</dt><dd>CENTRAL GRUPO LÁSERUM, S.L.U.</dd>
+    <dt>Finalité:</dt><dd>Gestion des candidats à un emploi</dd>
+    <dt>Base juridique:</dt><dd>Consentement de la personne concernée.</dd>
+    <dt>Destinataires:</dt><dd>Des communications de données aux sociétés du groupe sont prévues pour la même finalité ou en vertu d’une obligation légale.</dd>
+    <dt>Droits:</dt><dd>Vous avez le droit d’accéder aux données, de les rectifier et de les effacer, ainsi que d’autres droits indiqués dans les informations complémentaires, que vous pouvez exercer en vous adressant à C/ BALBINO MARRÓN, 3 PLANTA 4 - 41018 SEVILLA. E-mail : <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou en contactant le DPO : <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine des données:</dt><dd>La personne concernée elle-même.</dd>
+    <dt>Informations complémentaires:</dt><dd>Vous pouvez consulter des informations complémentaires et détaillées sur la protection des données sur <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+</div>
+<!-- Sociedad 5: LÁSERUM ANDALUCÍA ORIENTAL S.L.U. -->
+<div class="soc soc-5">
+<div class="t es" lang="es">
+  <p><strong>LÁSERUM ANDALUCÍA ORIENTAL S.L.U.</strong>, es el responsable del tratamiento de los datos personales que nos ha facilitado y le informa de que estos datos se tratarán de conformidad con lo dispuesto en el Reglamento (UE) 2016/679, de 27 de abril (RGPD), y la Ley Orgánica 3/2018, de 5 de diciembre (LOPDGDD), por lo que se le facilita la siguiente información del tratamiento:</p>
+  <dl>
+    <dt>Responsable:</dt><dd>LÁSERUM ANDALUCÍA ORIENTAL S.L.U.</dd>
+    <dt>Finalidad:</dt><dd>Gestión de candidatos a empleados</dd>
+    <dt>Legitimación:</dt><dd>Consentimiento del interesado.</dd>
+    <dt>Destinatarios:</dt><dd>Están previstas cesiones de datos a las empresas del grupo para la misma finalidad o por obligación legal.</dd>
+    <dt>Derechos:</dt><dd>Tiene derecho a acceder, rectificar y suprimir los datos, así como otros derechos, indicados en la información adicional, que puede ejercer dirigiéndose a C/BALBINO MARRÓN 3, 4º PLANTA – CP 41018 – SEVILLA - ESPAÑA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> o bien comunicándose con el DPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Procedencia:</dt><dd>El propio interesado.</dd>
+    <dt>Información adicional:</dt><dd>Puede consultar información adicional y detallada sobre Protección de Datos en <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t it" lang="it">
+  <p><strong>LÁSERUM ANDALUCÍA ORIENTAL S.L.U.</strong> è il titolare del trattamento dei dati personali che ci ha fornito e la informa che tali dati saranno trattati in conformità al Regolamento (UE) 2016/679, del 27 aprile (GDPR), e alla Legge Organica spagnola 3/2018, del 5 dicembre (LOPDGDD); le forniamo pertanto le seguenti informazioni sul trattamento:</p>
+  <dl>
+    <dt>Titolare:</dt><dd>LÁSERUM ANDALUCÍA ORIENTAL S.L.U.</dd>
+    <dt>Finalità:</dt><dd>Gestione dei candidati a posizioni lavorative</dd>
+    <dt>Base giuridica:</dt><dd>Consenso dell'interessato.</dd>
+    <dt>Destinatari:</dt><dd>Sono previste comunicazioni di dati alle società del gruppo per la stessa finalità o per obbligo di legge.</dd>
+    <dt>Diritti:</dt><dd>Ha il diritto di accedere ai dati, rettificarli e cancellarli, nonché altri diritti indicati nelle informazioni aggiuntive, che può esercitare rivolgendosi a C/BALBINO MARRÓN 3, 4º PLANTA – CP 41018 – SEVILLA - ESPAÑA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> oppure contattando il DPO: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine dei dati:</dt><dd>L'interessato stesso.</dd>
+    <dt>Informazioni aggiuntive:</dt><dd>Può consultare informazioni aggiuntive e dettagliate sulla protezione dei dati su <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t pt" lang="pt">
+  <p><strong>LÁSERUM ANDALUCÍA ORIENTAL S.L.U.</strong> é o responsável pelo tratamento dos dados pessoais que nos facultou e informa que estes dados serão tratados em conformidade com o disposto no Regulamento (UE) 2016/679, de 27 de abril (RGPD), e na Lei Orgânica espanhola 3/2018, de 5 de dezembro (LOPDGDD), pelo que lhe é facultada a seguinte informação sobre o tratamento:</p>
+  <dl>
+    <dt>Responsável:</dt><dd>LÁSERUM ANDALUCÍA ORIENTAL S.L.U.</dd>
+    <dt>Finalidade:</dt><dd>Gestão de candidatos a emprego</dd>
+    <dt>Fundamento jurídico:</dt><dd>Consentimento do titular dos dados.</dd>
+    <dt>Destinatários:</dt><dd>Estão previstas comunicações de dados às empresas do grupo para a mesma finalidade ou por obrigação legal.</dd>
+    <dt>Direitos:</dt><dd>Tem direito a aceder, retificar e apagar os dados, bem como outros direitos, indicados na informação adicional, que pode exercer dirigindo-se a C/BALBINO MARRÓN 3, 4º PLANTA – CP 41018 – SEVILLA - ESPAÑA. E-mail: <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou contactando o EPD: <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origem dos dados:</dt><dd>O próprio titular dos dados.</dd>
+    <dt>Informação adicional:</dt><dd>Pode consultar informação adicional e detalhada sobre Proteção de Dados em <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+<div class="t fr" lang="fr">
+  <p><strong>LÁSERUM ANDALUCÍA ORIENTAL S.L.U.</strong> est le responsable du traitement des données personnelles que vous nous avez fournies et vous informe que ces données seront traitées conformément au Règlement (UE) 2016/679 du 27 avril (RGPD) et à la Loi organique espagnole 3/2018 du 5 décembre (LOPDGDD) ; les informations suivantes sur le traitement vous sont donc communiquées :</p>
+  <dl>
+    <dt>Responsable:</dt><dd>LÁSERUM ANDALUCÍA ORIENTAL S.L.U.</dd>
+    <dt>Finalité:</dt><dd>Gestion des candidats à un emploi</dd>
+    <dt>Base juridique:</dt><dd>Consentement de la personne concernée.</dd>
+    <dt>Destinataires:</dt><dd>Des communications de données aux sociétés du groupe sont prévues pour la même finalité ou en vertu d’une obligation légale.</dd>
+    <dt>Droits:</dt><dd>Vous avez le droit d’accéder aux données, de les rectifier et de les effacer, ainsi que d’autres droits indiqués dans les informations complémentaires, que vous pouvez exercer en vous adressant à C/BALBINO MARRÓN 3, 4º PLANTA – CP 41018 – SEVILLA - ESPAÑA. E-mail : <a href="mailto:privacidad@laserum.es">privacidad@laserum.es</a> ou en contactant le DPO : <a href="mailto:rgpd@zmconsultores.es">rgpd@zmconsultores.es</a></dd>
+    <dt>Origine des données:</dt><dd>La personne concernée elle-même.</dd>
+    <dt>Informations complémentaires:</dt><dd>Vous pouvez consulter des informations complémentaires et détaillées sur la protection des données sur <a href="https://laserum.com/aviso-legal/">https://laserum.com/aviso-legal/</a></dd>
+  </dl>
+</div>
+</div>
   </section>
 
-<div class="t es" lang="es"><h3>Finalidad</h3><p>[Texto sobre las finalidades del tratamiento.]</p><h3>Legitimación</h3><p>[Base jurídica del tratamiento.]</p><h3>Destinatarios</h3><p>[Destinatarios o categorías de destinatarios.]</p><h3>Conservación</h3><p>[Plazo de conservación de los datos.]</p><h3>Derechos</h3><p>[Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al contacto indicado arriba, así como reclamar ante la autoridad de control.]</p></div>
-<div class="t it" lang="it"><h3>Finalità</h3><p>[Testo sulle finalità del trattamento.]</p><h3>Base giuridica</h3><p>[Base giuridica del trattamento.]</p><h3>Destinatari</h3><p>[Destinatari o categorie di destinatari.]</p><h3>Conservazione</h3><p>[Periodo di conservazione dei dati.]</p><h3>Diritti</h3><p>[Puoi esercitare i diritti di accesso, rettifica, cancellazione, opposizione, limitazione e portabilità scrivendo al contatto indicato sopra, nonché proporre reclamo all'autorità di controllo.]</p></div>
-<div class="t pt" lang="pt"><h3>Finalidade</h3><p>[Texto sobre as finalidades do tratamento.]</p><h3>Fundamento jurídico</h3><p>[Fundamento jurídico do tratamento.]</p><h3>Destinatários</h3><p>[Destinatários ou categorias de destinatários.]</p><h3>Conservação</h3><p>[Prazo de conservação dos dados.]</p><h3>Direitos</h3><p>[Podes exercer os direitos de acesso, retificação, apagamento, oposição, limitação e portabilidade escrevendo para o contacto indicado acima, bem como apresentar reclamação à autoridade de controlo.]</p></div>
-<div class="t fr" lang="fr"><h3>Finalité</h3><p>[Texte sur les finalités du traitement.]</p><h3>Base juridique</h3><p>[Base juridique du traitement.]</p><h3>Destinataires</h3><p>[Destinataires ou catégories de destinataires.]</p><h3>Conservation</h3><p>[Durée de conservation des données.]</p><h3>Droits</h3><p>[Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité en écrivant au contact indiqué ci-dessus, ainsi qu'introduire une réclamation auprès de l'autorité de contrôle.]</p></div>
 </div>
 </body>
 </html>
